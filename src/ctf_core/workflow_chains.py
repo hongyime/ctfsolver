@@ -7,10 +7,11 @@ touches the network.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import PurePath
 import re
+import shutil
 from typing import Any
 
 
@@ -1148,6 +1149,91 @@ def get_workflow_chain(chain_id: str) -> dict[str, Any]:
     return _CHAIN_BY_ID[chain_id].to_dict()
 
 
+_PLACEHOLDER_RE = re.compile(r"\{([A-Za-z0-9_]+)(?::([^}]*))?\}")
+
+
+def _default_capability_probe(tool: str) -> bool:
+    if shutil.which(tool):
+        return True
+    try:
+        from .registry import entries_by_name
+
+        return tool in entries_by_name()
+    except Exception:
+        return False
+
+
+def dry_run_workflow_chain(
+    chain_id: str,
+    inputs: Mapping[str, Any] | None = None,
+    *,
+    capability_probe: Callable[[str], bool] | None = None,
+) -> dict[str, Any]:
+    """Plan one chain without executing anything.
+
+    Returns a deterministic plan with per-step filled parameter templates.
+    Status is one of ``ok``, ``missing_binary``, ``missing_input`` or
+    ``unknown_chain``; the first blocking step is named in ``stopped_at``.
+    """
+    chain = _CHAIN_BY_ID.get(chain_id)
+    if chain is None:
+        return {
+            "chain_id": chain_id,
+            "status": "unknown_chain",
+            "stopped_at": None,
+            "stop_reason": f"unknown workflow chain: {chain_id}",
+            "steps": [],
+        }
+    probe = capability_probe or _default_capability_probe
+    provided = dict(inputs or {})
+    steps: list[dict[str, Any]] = []
+    stopped_at: str | None = None
+    stop_reason = ""
+    status = "ok"
+    for index, step in enumerate(chain.steps):
+        parameters: dict[str, str] = {}
+        unresolved: list[str] = []
+        for key, template in step.parameter_templates:
+            def _fill(match: re.Match[str]) -> str:
+                name, default = match.group(1), match.group(2)
+                if name in provided:
+                    return str(provided[name])
+                if default is not None:
+                    return default
+                unresolved.append(name)
+                return match.group(0)
+
+            parameters[key] = _PLACEHOLDER_RE.sub(_fill, str(template))
+        available = bool(probe(step.tool))
+        steps.append({
+            "index": index,
+            "step_id": step.step_id,
+            "tool": step.tool,
+            "purpose": step.purpose,
+            "parameters": parameters,
+            "unresolved_inputs": sorted(set(unresolved)),
+            "expected_artifacts": list(step.expected_artifacts),
+            "prerequisites": list(step.prerequisites),
+            "available": available,
+        })
+        if stopped_at is None and not available:
+            stopped_at = step.step_id
+            status = "missing_binary"
+            stop_reason = f"missing binary for step {step.step_id}: {step.tool}"
+        elif stopped_at is None and inputs is not None and unresolved:
+            stopped_at = step.step_id
+            status = "missing_input"
+            stop_reason = f"missing input(s) for step {step.step_id}: {', '.join(sorted(set(unresolved)))}"
+    steps = steps[: steps.index(next(s for s in steps if s["step_id"] == stopped_at)) + 1] if stopped_at else steps
+    return {
+        "chain_id": chain.chain_id,
+        "status": status,
+        "stopped_at": stopped_at,
+        "stop_reason": stop_reason,
+        "steps": steps,
+    }
+
+
 def list_workflow_chains() -> list[dict[str, Any]]:
     """Return every declarative chain in stable order."""
 
@@ -1324,6 +1410,7 @@ __all__ = [
     "WORKFLOW_CHAINS",
     "WorkflowChain",
     "WorkflowStep",
+    "dry_run_workflow_chain",
     "get_workflow_chain",
     "list_workflow_chains",
     "select_workflow_chains",

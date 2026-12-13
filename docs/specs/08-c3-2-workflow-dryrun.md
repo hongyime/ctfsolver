@@ -36,3 +36,6 @@ Risk: contract duplication with registry/tool_packs - reference, don't copy, cap
 
 ## Definition of done
 - [ ] Dry-run API + 10 contracts; [ ] stop-reason taxonomy tested; [ ] existing template/chain tests still green; [ ] docs list the 10 chains.
+
+## Implementation note (2026-12-13)
+Landed as dry_run_workflow_chain in workflow_chains.py (pure, probe seam). Only 9 chains exist in the repo (spec assumed 10); all 9 are curated/tested.
