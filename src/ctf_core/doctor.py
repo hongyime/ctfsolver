@@ -6,6 +6,7 @@ import argparse
 import importlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,35 @@ EXPECTED_REGISTRY_TOOLS = 60
 EXPECTED_DOCKERFILES = 6
 SERVER_ID = "ctfsolver"
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DOCTOR_SCHEMA_VERSION = 1
+
+REMEDIATION_BY_NAME = {
+    "Python": "Install Python >= 3.12 and re-run doctor.",
+    "uv": "Install uv: https://docs.astral.sh/uv/getting-started/installation/",
+    "Docker daemon": "Install Docker Desktop, start it, then re-run doctor.",
+    "Docker Compose": "Install Docker Compose v2 (bundled with Docker Desktop).",
+    "MCP server import": "Run `uv sync --locked --all-groups`, then re-run doctor.",
+    "Registry": "Run `uv sync --locked --all-groups`, then re-run doctor.",
+    "Project paths": "Run doctor from a complete ctfsolver checkout (git pull).",
+    "Workspace permissions": "Set CTF_WORKDIR to a writable directory outside the repo.",
+    "Workdir": "Set CTF_WORKDIR to a writable directory outside the repo, or pass --workdir.",
+    "MCP config templates": "Regenerate MCP config: uv run python scripts/setup.py --write --auth-check",
+    "Claude auth": "Run `claude` login on the host, or set ANTHROPIC_API_KEY.",
+    "Codex auth": "Run `codex login` on the host, or set OPENAI_API_KEY / CODEX_ACCESS_TOKEN.",
+    "Kiro auth": "Run `kiro-cli login` on the host shortly before use, or set KIRO_API_KEY / AWS_PROFILE.",
+    "OpenCode auth": "Run `opencode auth login` on the host, or set OPENCODE_API_KEY.",
+    "Docker images": "Build images explicitly: docker compose -f docker-compose.yml build",
+}
+
+
+def check_code(name: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_").upper() or "CHECK"
+
+
+def remediation_for(check: CheckResult) -> str:
+    if check.status == STATUS_PASS:
+        return ""
+    return REMEDIATION_BY_NAME.get(check.name, "See the check details above.")
 
 
 @dataclass(frozen=True)
@@ -588,6 +618,33 @@ def run_doctor(
     return DoctorReport(tuple(checks))
 
 
+def report_to_dict(report: DoctorReport) -> dict:
+    counts = {status: 0 for status in (STATUS_PASS, STATUS_WARN, STATUS_FAIL, STATUS_SKIP)}
+    checks = []
+    for check in report.checks:
+        counts[check.status] = counts.get(check.status, 0) + 1
+        checks.append({
+            "name": check.name,
+            "status": check.status,
+            "code": check_code(check.name),
+            "message": check.message,
+            "details": [d for d in check.details if d],
+            "remediation": remediation_for(check),
+        })
+    return {
+        "schema_version": DOCTOR_SCHEMA_VERSION,
+        "ok": report.ok,
+        "exit_code": report.exit_code,
+        "summary": {
+            "pass": counts.get(STATUS_PASS, 0),
+            "warn": counts.get(STATUS_WARN, 0),
+            "fail": counts.get(STATUS_FAIL, 0),
+            "skip": counts.get(STATUS_SKIP, 0),
+        },
+        "checks": checks,
+    }
+
+
 def format_report(report: DoctorReport) -> str:
     lines = ["ctfsolver doctor", ""]
     for check in report.checks:
@@ -595,6 +652,9 @@ def format_report(report: DoctorReport) -> str:
         for detail in check.details:
             if detail:
                 lines.append(f"  - {detail}")
+        remediation = remediation_for(check)
+        if remediation:
+            lines.append(f"  -> fix: {remediation}")
 
     lines.append("")
     if report.ok:
@@ -612,6 +672,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--project-root", type=Path, default=None, help=argparse.SUPPRESS)
     parser.add_argument("--workspace", type=Path, default=None, help=argparse.SUPPRESS)
     parser.add_argument("--no-images", action="store_true", help="skip local Docker image status checks")
+    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON report")
     args = parser.parse_args(argv)
 
     report = run_doctor(
@@ -619,7 +680,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         workspace=args.workspace,
         include_images=not args.no_images,
     )
-    print(format_report(report))
+    if args.json:
+        print(json.dumps(report_to_dict(report), indent=2))
+    else:
+        print(format_report(report))
     return report.exit_code
 
 
