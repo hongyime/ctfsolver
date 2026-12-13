@@ -523,6 +523,82 @@ def reconcile_stale_runs(output_dir: Path) -> None:
             save_state(challenge_dir, state)
 
 
+def classify_runs(state: dict[str, Any], container_names: set[str] | None) -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    for run in state.get("runs", []):
+        if not isinstance(run, dict):
+            continue
+        name = run_container_name(run)
+        status = run.get("status")
+        container_alive = container_names is not None and bool(name) and name in container_names
+        if status in {"succeeded", "failed", "stopped"} and not container_alive:
+            classification = "complete"
+        elif container_names is None:
+            classification = "unknown"
+        elif container_alive:
+            classification = "running" if status == "running" else "orphaned"
+        elif status == "running":
+            classification = "interrupted"
+        else:
+            classification = "complete"
+        results.append({
+            "run_id": run.get("id"),
+            "agent": run.get("agent"),
+            "status": status,
+            "container": name,
+            "classification": classification,
+        })
+    return results
+
+
+def reconcile_run_ledger(challenge_dir: Path, container_names: set[str] | None = None) -> dict[str, Any]:
+    if container_names is None:
+        container_names = active_container_names()
+    state = load_state(challenge_dir)
+    classifications = classify_runs(state, container_names)
+    interrupted = [c for c in classifications if c["classification"] == "interrupted"]
+    if interrupted:
+        from .agents import emit_run_event
+
+        by_id = {r.get("id"): r for r in state.get("runs", []) if isinstance(r, dict)}
+        for item in interrupted:
+            run = by_id.get(item["run_id"])
+            if run is None:
+                continue
+            emit_run_event(
+                challenge_dir,
+                run.get("id"),
+                str(run.get("agent") or ""),
+                str(run.get("action") or ""),
+                "failed",
+                exit_code=None,
+                reason="interrupted",
+            )
+            run["status"] = "stopped"
+            run["ended_at"] = utc_now()
+        state["status"] = "stopped"
+        state["active_agent"] = None
+        state["last_returncode"] = None
+        save_state(challenge_dir, state)
+    return {
+        "classifications": classifications,
+        "interrupted": interrupted,
+        "containers_known": container_names is not None,
+    }
+
+
+def resume_interrupted_run(challenge_dir: Path, agent: str | None = None) -> tuple[str, int]:
+    from .agents import run_auto
+
+    load_challenge(challenge_dir)
+    return run_auto(
+        challenge_dir,
+        "continue",
+        "Resume after interruption. Re-check STATE.md and JOURNAL.md, re-check the workspace + logs + files, then continue.",
+        preferred=agent,
+    )
+
+
 def challenge_status(
     challenge_dir: Path,
     solved_ids: set[int] | None = None,
