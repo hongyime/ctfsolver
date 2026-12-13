@@ -7,6 +7,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from ctf_harness_app.util import HarnessError, unique_path
+
 from .base import AuthError, ChallengeSummary, PlatformConnector, SubmitResult
 
 
@@ -55,19 +57,23 @@ class RCTFConnector(PlatformConnector):
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode())
+                raw_body = resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             raw_body = exc.read().decode("utf-8", errors="replace")
             try:
                 return json.loads(raw_body)
             except json.JSONDecodeError:
                 raise AuthError(f"HTTP {exc.code}: {raw_body[:200]}") from exc
+        try:
+            return json.loads(raw_body)
+        except json.JSONDecodeError as exc:
+            raise HarnessError(f"Invalid JSON from {url}: {raw_body[:200]!r}") from exc
 
     def _download_unauthenticated(self, url: str, dest: Path) -> Path:
         req = urllib.request.Request(url, headers={"User-Agent": "ctfsolver/1.0"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             filename = url.rstrip("/").rsplit("/", 1)[-1] or "attachment.bin"
-            out_path = dest / filename
+            out_path = unique_path(dest / filename)
             out_path.write_bytes(resp.read())
             return out_path
 

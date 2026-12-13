@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from .util import HarnessError, sanitize_folder_name, slugify, unique_path
 
@@ -55,11 +55,13 @@ class CTFdClient:
         token: str | None = None,
         cookie: str | None = None,
         timeout: int = 30,
+        transport: Callable[..., Any] | None = None,
     ) -> None:
         self.base_url = normalize_base_url(base_url)
         self.token = token or os.environ.get("CTFD_TOKEN")
         self.cookie = cookie or os.environ.get("CTFD_COOKIE")
         self.timeout = timeout
+        self._transport = transport
 
     def list_challenges(self) -> list[dict[str, Any]]:
         challenges: list[dict[str, Any]] = []
@@ -165,11 +167,12 @@ class CTFdClient:
         url = self.normalize_url(path_or_url)
         headers = self.headers_for(url, accept=accept, authenticated=authenticated)
         request = urllib.request.Request(url, headers=headers)
-        
+        opener = self._transport or urllib.request.urlopen
+
         last_exc: Exception | None = None
         for attempt in range(retries):
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with opener(request, timeout=self.timeout) as response:
                     return response.read(), response.headers
             except urllib.error.HTTPError as exc:
                 detail_body = exc.read()
