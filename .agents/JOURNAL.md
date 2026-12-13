@@ -47,3 +47,38 @@ Added the missing labels configuration referenced by the existing pull-request-t
 2026-09-27: Disable Streamlit browser usage statistics in the development dashboard environment; preserve MCP settings, production commands and image contents. Static parsing passes; runtime setting verification remains pending.
 
 2026-09-27: Consolidate the three root-file watches into one allowlisted root rule to avoid duplicate Windows SMB parent watches. Keep directory rules for nested initial sync, all private exclusions, telemetry opt-out and runtime settings unchanged. Static/matcher checks pass; actual SMB runtime validation remains separate.
+- 2026-10-12 12:06:06 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=1
+
+2026-10-12: Initialize the dashboard platform and URL fields from local session config; credentials remain outside persistent config.
+- 2026-10-12 12:24:05 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=2
+
+2026-10-12: CTF run authorized; user explicitly prohibited flag submissions. Platform login may be used to fetch challenge content only; keep credentials transient and run solving locally without any submission request.
+
+2026-10-12: Imported 49 challenge metadata workspaces; no attachments were present. Sixteen were marked solved at the latest authenticated listing. Added a no-submission/passive-scope instruction to each prompt. The external workspace denies atomic replacement, so used an in-memory direct-write fallback; no ACL or repository code change.
+
+2026-10-12: Reduced the solver image to Codex plus the cached tool base because all challenges were CTI metadata-only; AWS/MCP mounts are disabled for this run. First launch stopped at Docker container-name validation (challenge names contain spaces); no agent process or flag submission occurred. Retry will sanitize generated names in memory.
+
+2026-10-12: Docker container names are sanitized in memory. The first real container authenticated successfully, but CTF_HARNESS_CODEX_MODEL=gpt-5.4 is unsupported by this ChatGPT login. Local codex debug models shows gpt-5.6-terra; retry with that model in memory. No challenge flags were submitted.
+
+2026-10-12: Re-ran the first unsolved challenge with the locally catalogued gpt-5.6-terra model; Codex exited 0 and marked the local challenge state solved. The current queue is 32 CTF-unsolved challenges. No flags submitted.
+- 2026-10-12 12:56:07 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=2
+2026-10-12: Started a bounded four-worker Codex batch for the imported threat-intelligence CTF challenges. Added read-only subagent reviews for local answer evidence and prompt blockers. Preserve the explicit boundary: never submit any CTF answer or flag; keep results local.
+
+2026-10-12: The active batch has saved 19 nonempty local flag files so far. Independent read-only reviews found evidence support for the first four answers, with a missing-prompt-context caveat for 1.3 and a legacy YARA syntax caveat for 1.7. No challenge answer or flag was submitted.
+
+2026-10-12: Sorted the newly downloaded nonsecret references into the local CTF workspace downloads folder and staged a signature-verified Mandiant APT-1 report in nine related challenge evidence folders. Existing files were preserved when names collided; no credential file was copied into the agent workspace.
+- 2026-10-12 13:40:16 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=2
+
+2026-10-12: Completed all four interrupted local retries successfully. Reconciled 49 imported challenges: 32 have nonempty local answer files, 16 were already marked solved by the platform, and 1.4 remains unresolved because it requires a VirusTotal account-changing collection creation. Used the user-authorized API key only in a transient host process for read-only VirusTotal Intelligence searches to resolve 4.6; no CTF answer/flag was submitted and no account-changing API request was made.
+2026-10-12: Paused further investigation at the user's request. Recorded that challenge 5.4.1's historical favicon candidate conflicts with the current VirusTotal domain report and is not confirmed by the linked graph's domain nodes. No additional API requests will be made until resumed.- 2026-10-12 13:57:13 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=2
+2026-10-12: Confirmed the 49-challenge corpus is in the user download folder rather than this checkout. Read-only review confirms 1.4 requires creating a VirusTotal collection to obtain a server-generated share URL and remains unresolved; 5.4.1 also remains unverified. No challenge answers were submitted.
+2026-10-12: Completed read-only review of all 32 nonempty answers: 30 are supported by local/first-party evidence, while 1.3 and 5.4.1 remain uncertain; 2.7 and 4.2 are source-supported with a wording caveat for 4.2. Of 17 empty files, 16 correspond to platform-solved challenges and 1.4 remains blocked by its required account-changing collection creation. A read-only collection-list GET returned HTTP 403. No CTF answer or flag was submitted.
+2026-10-12: Created the requested local collation document outside this checkout, containing all 32 nonempty FLAG.txt values and statuses for all 49 challenges. Verified all 32 source values are present and the API key is absent. Read-only VT GET searches for the two CISA strings returned 0 and 3 records without resolving 1.3; the current ProtonMail report differs from the saved historical 5.4.1 candidate; collection listing returned HTTP 403. No collection was created and no CTF answer was submitted.
+- 2026-10-12 14:19:38 +08:00 [PRAWN-T14/codex/session-start] branch=main head=5b29b4a dirty=2
+
+2026-10-12: With explicit user approval, created and verified the VirusTotal collection Turla_Malware_workshop for challenge 1.4 using the three content search results for gLASs D1cK. Saved its URL in the local answer and collation document. No CTF answer was submitted and the API key was not persisted.
+
+
+2026-10-12: Read-only VirusTotal API retrieval of the referenced 145-node public graph found no ProtonMail domain node; the current protonmail.com report dhash differs from the saved 2020 historical candidate. Kept 5.4.1 unverified and left the local answer unchanged.
+
+- 2026-12-13 Full-send Wave 0: canonical CTF_WORKDIR + lazy DB resolution chosen (env merges, no behavior change) because import-time failures blocked hermetic tests and the only red test; .omo session artifacts retired to stop diff noise.

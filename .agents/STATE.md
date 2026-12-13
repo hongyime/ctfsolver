@@ -1,11 +1,10 @@
 # State — ctfsolver
 
-**Last updated**: 2026-09-16 (baseline review, opencode/Sisyphus-Junior)
+**Last updated**: 2026-10-12 (1.4 collection created and verified)
 **Branch**: main (up to date with origin)
 
 ## Current Status
-Baseline audit complete. No active development task in progress.
-
+The bounded local solver batch and all four retries are complete. The 49-challenge corpus is in the user downloads folder, outside this checkout. There are now 33 nonempty local answer files; 16 other challenges were previously marked platform-solved and had blank local files. The original answer audit supported 30 of its 32 nonempty answers; the selected literal from the original 1.2 run remains unknown, and the 5.4.1 historical favicon candidate remains unverified: an authenticated read-only fetch of the full 145-node graph has no ProtonMail domain node, and the current domain report dhash differs from the saved historical candidate. For 1.4, the user explicitly authorized a VirusTotal collection write. The `content:"gLASs D1cK"` query returned three files; the `Turla_Malware_workshop` collection was created and its metadata and three file relationships were verified. Its URL is saved in the local answer and the requested collation document. No CTF answer was submitted. 2.7 and 4.2 are source-supported, with the 4.2 domain-vs-URL wording caveat; 4.6 was recovered through a read-only VirusTotal Intelligence URL search. The collation document covers all 49 challenges, includes the original 32 saved answers and the new 1.4 URL, and contains no API key. The key was read transiently only. Three nonsecret reference files are organized in the downloads folder, and the valid Mandiant APT-1 report is staged in nine related challenge evidence folders.
 ## Repo Summary
 - **Purpose**: CTFd challenge solver dashboard — harnesses Claude Code or Codex to solve CTF challenges in per-challenge containers
 - **Project name**: clank-the-flag
@@ -23,8 +22,7 @@ Baseline audit complete. No active development task in progress.
 - Secret scan: only CTF challenge test descriptions mention "secret/password" — no hardcoded credentials
 
 ## Next Steps
-- No urgent work required
-- Consider adding AGENTS.md (currently missing from this repo)
+- Continue read-only verification of remaining uncertain local answers; never submit CTF flags or answers.
 
 2026-09-27: Added read-only first-party helper source binds for existing forensic and Ghidra tool containers. Five isolated source-mount fixture tests passed without Docker. Warm Ghidra broker changes need a new session; no image build, target execution, deployment, commit or push.
 
@@ -45,15 +43,18 @@ Runtime verification of the effective Streamlit setting remains pending.
 Keep six directory sync rules and one allowlisted root-file rule per service.
 Native matcher checks cover initial/live source delivery and private exclusions;
 the bounded SMB runtime check remains pending. No image rebuild is required.
+## 2026-12-13: Full-send competitive upgrades (Wave 0 done)
+Wave 0 of 19 approved tasks complete: Spec 18 cleanup (.omo untracked, F401=0), Spec 2 hermetic workdir tests, Spec 17 CTF_WORKDIR canonical (legacy alias warns), Spec 5 lazy DB path + tests/test_db.py. Full suite 169 pass / 3 skip / 0 fail. Next: Wave 1 (Specs 1, 14, 6, 15). Specs + plan in docs/specs/, proposal in docs/research/02-*.md. Nothing waits on Bryan.
+
 <!-- MOLT_AUTO_START -->
 ## Auto State
 
-- Updated: 2026-09-21 08:30:28 +08:00
+- Updated: 2026-10-12 14:19:38 +08:00
 - Machine: PRAWN-T14
-- Harness: claude
-- Event: stop
+- Harness: codex
+- Event: session-start
 - Branch: main
-- HEAD: 24dcd50
+- HEAD: 5b29b4a
 - Dirty files: 2
 - Resume hint: Read .agents/STATE.md, then the latest file in .agents/handoffs/ if present.
 <!-- MOLT_AUTO_END -->
