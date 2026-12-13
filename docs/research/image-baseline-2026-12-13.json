@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "host": {
+    "docker_server_version": "29.6.2",
+    "disk_free_bytes_at_start": 367273664512
+  },
+  "images": [
+    {
+      "image": "ctftoolkit/ctf-crypto",
+      "dockerfile": "docker/ctf-crypto/Dockerfile",
+      "cold_build_s": 275.4,
+      "cold_ok": true,
+      "warm_build_s": 3.9,
+      "warm_ok": true,
+      "size_bytes": 406863398,
+      "smoke_command": [
+        "openssl",
+        "version"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    },
+    {
+      "image": "ctftoolkit/ctf-forensics",
+      "dockerfile": "docker/ctf-forensics/Dockerfile",
+      "cold_build_s": 759.8,
+      "cold_ok": true,
+      "warm_build_s": 6.0,
+      "warm_ok": true,
+      "size_bytes": 678858017,
+      "smoke_command": [
+        "python3",
+        "--version"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    },
+    {
+      "image": "ctftoolkit/ctf-mobile",
+      "dockerfile": "docker/ctf-mobile/Dockerfile",
+      "cold_build_s": 678.7,
+      "cold_ok": true,
+      "warm_build_s": 15.6,
+      "warm_ok": true,
+      "size_bytes": 572511567,
+      "smoke_command": [
+        "python3",
+        "--version"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    },
+    {
+      "image": "ctftoolkit/ctf-pwn",
+      "dockerfile": "docker/ctf-pwn/Dockerfile",
+      "cold_build_s": 254.9,
+      "cold_ok": true,
+      "warm_build_s": 4.3,
+      "warm_ok": true,
+      "size_bytes": 480055233,
+      "smoke_command": [
+        "python3",
+        "-c",
+        "import pwn; print(pwn.__version__ if hasattr(pwn, '__version__') else 'pwn ok')"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    },
+    {
+      "image": "ctftoolkit/ctf-re",
+      "dockerfile": "docker/ctf-re/Dockerfile",
+      "cold_build_s": 21.9,
+      "cold_ok": true,
+      "warm_build_s": 17.3,
+      "warm_ok": true,
+      "size_bytes": 1507011148,
+      "smoke_command": [
+        "rizin",
+        "-v"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    },
+    {
+      "image": "ctftoolkit/ctf-tools",
+      "dockerfile": "docker/ctf-tools/Dockerfile",
+      "cold_build_s": 573.4,
+      "cold_ok": true,
+      "warm_build_s": 2.5,
+      "warm_ok": true,
+      "size_bytes": 1237189064,
+      "smoke_command": [
+        "python3",
+        "--version"
+      ],
+      "smoke_ok": true,
+      "cold_error_tail": ""
+    }
+  ]
+}

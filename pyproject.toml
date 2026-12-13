@@ -51,4 +51,7 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+markers = [
+    "docker: opt-in image/integration tier (requires local Docker images)",
+]
 norecursedirs = ["archived", "*.egg", ".*", "build", "dist", "CVS", "_darcs", "{arch}", "*.egg-info", "venv", "__pycache__"]
