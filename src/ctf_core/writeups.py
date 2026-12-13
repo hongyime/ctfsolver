@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .cases import default_db_path, default_workspace_path, resolve_case
+from .evidence import verify_evidence_events
 
 
 FLAG_RE = re.compile(r"\b[\w.-]{2,40}\{[^{}\n]{1,200}\}")
@@ -127,6 +128,14 @@ def generate_final_writeup(
     lines.append(solution or "Not recorded.")
     lines.extend(["", "## Final Flag", ""])
     lines.append(f"`{flag}`" if flag else "Not recorded.")
+    lines.extend(["", "## Evidence Integrity", ""])
+    integrity = verify_evidence_events(events, workspace=workspace_path)
+    if not events:
+        lines.append("No evidence events recorded.")
+    else:
+        lines.append(f"- {integrity['events']} evidence event(s); {len(integrity['broken'])} broken reference(s).")
+        for item in integrity["broken"]:
+            lines.append(f"- BROKEN: {item.get('path')} ({item.get('reason')})")
     return "\n".join(lines).rstrip() + "\n"
 
 
