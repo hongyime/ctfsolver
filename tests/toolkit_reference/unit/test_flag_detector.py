@@ -1,7 +1,7 @@
 """Tests for FlagPatternDetector class."""
 
 import pytest
-from src.ctf_core.utils.flag_detector import FlagPatternDetector, FlagMatch
+from ctf_core.utils.flag_detector import FlagPatternDetector, FlagMatch
 
 
 class TestFlagPatternDetector:

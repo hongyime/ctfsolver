@@ -20,7 +20,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 
 # ---------------------------------------------------------------------------
@@ -75,7 +75,7 @@ _SIX_SECTION_RESPONSE = (
 
 def test_phase3_files_absent():
     """Requirement 1.2: Phase3 files must not exist on disk."""
-    base = Path(__file__).parent.parent / "src" / "ctf_core"
+    base = Path(__file__).parent.parent.parent / "src" / "ctf_core"
     for name in [
         "phase3_coordination.py",
         "phase3_coordination_fixed.py",
@@ -89,7 +89,7 @@ def test_phase3_files_absent():
 def test_no_phase3_imports_in_server():
     """Requirement 1.1: server.py must not import any phase3 module."""
     server_src = (
-        Path(__file__).parent.parent / "src" / "ctf_core" / "server.py"
+        Path(__file__).parent.parent.parent / "src" / "ctf_core" / "server.py"
     ).read_text()
     for module in ["phase3_coordination", "phase3_orchestrator", "phase3_mcp"]:
         assert module not in server_src, f"server.py still imports {module}"

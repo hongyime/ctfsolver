@@ -36,7 +36,7 @@ from hypothesis import given, settings, assume
 from hypothesis import strategies as st
 
 # Ensure src is on the path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 from ctf_core.utils.sanitize import ALLOWED_BINARIES, sanitize_command
 from ctf_core.db import CTFDatabase, init_database

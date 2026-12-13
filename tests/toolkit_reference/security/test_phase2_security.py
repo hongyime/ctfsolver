@@ -17,9 +17,9 @@ from unittest.mock import AsyncMock, MagicMock, patch
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from src.ctf_core.utils.sanitize import sanitize_command, ALLOWED_BINARIES
-from src.ctf_core.utils.sudo_guard import detect_sudo_prompt
-from src.ctf_core.utils.net_guard import detect_network_failure
+from ctf_core.utils.sanitize import sanitize_command, ALLOWED_BINARIES
+from ctf_core.utils.sudo_guard import detect_sudo_prompt
+from ctf_core.utils.net_guard import detect_network_failure
 
 
 class TestCommandInjection(unittest.TestCase):

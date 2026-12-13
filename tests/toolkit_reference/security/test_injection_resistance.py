@@ -11,9 +11,9 @@ import pytest
 from unittest.mock import patch, MagicMock
 import docker.errors
 
-from src.ctf_core.utils.sanitize import sanitize_command, validate_tool_args
-from src.ctf_core.docker_runner import DockerRunner
-from src.ctf_core.platform import PlatformInfo, PlatformType
+from ctf_core.utils.sanitize import sanitize_command, validate_tool_args
+from ctf_core.docker_runner import DockerRunner
+from ctf_core.platform import PlatformInfo, PlatformType
 
 
 class TestCommandInjectionResistance:
@@ -120,8 +120,8 @@ class TestShellFalseSecurity:
     @pytest.mark.asyncio
     async def test_docker_runner_uses_shell_false(self):
         """Test that Docker container execution uses shell=False."""
-        with patch('src.ctf_core.docker_runner.docker') as mock_docker, \
-             patch('src.ctf_core.docker_runner.get_platform') as mock_get_platform:
+        with patch('ctf_core.docker_runner.docker') as mock_docker, \
+             patch('ctf_core.docker_runner.get_platform') as mock_get_platform:
 
             # Set up mocks
             mock_platform_info = MagicMock(spec=PlatformInfo)

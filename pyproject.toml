@@ -51,4 +51,4 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-norecursedirs = ["toolkit_reference"]
+norecursedirs = ["archived", "*.egg", ".*", "build", "dist", "CVS", "_darcs", "{arch}", "*.egg-info", "venv", "__pycache__"]

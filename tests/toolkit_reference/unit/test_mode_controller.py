@@ -1,7 +1,7 @@
 """Tests for ModeController class."""
 
 import pytest
-from src.ctf_core.agents.mode_controller import (
+from ctf_core.agents.mode_controller import (
     ModeController,
     ExecutionMode,
     BlockedState,

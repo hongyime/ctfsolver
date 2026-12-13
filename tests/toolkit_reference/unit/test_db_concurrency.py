@@ -11,7 +11,7 @@ import asyncio
 
 import pytest
 
-from src.ctf_core.db import CTFDatabase, init_database
+from ctf_core.db import CTFDatabase, init_database
 
 
 async def _fresh_db(tmp_path):

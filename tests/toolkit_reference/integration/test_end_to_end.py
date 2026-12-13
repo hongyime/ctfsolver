@@ -12,7 +12,7 @@ class TestEndToEndWorkflow:
     @pytest.mark.asyncio
     async def test_challenge_analysis_workflow(self):
         """Test complete challenge analysis workflow."""
-        from src.ctf_core.agents.auto_prompter import AutoPrompter
+        from ctf_core.agents.auto_prompter import AutoPrompter
         
         # Test various challenge inputs
         test_cases = [
@@ -59,7 +59,7 @@ class TestEndToEndWorkflow:
     @pytest.mark.asyncio
     async def test_nmap_to_database_workflow(self):
         """Test complete nmap scan to database storage workflow."""
-        from src.ctf_core.parsers.nmap_parser import parse_nmap_xml, format_for_database
+        from ctf_core.parsers.nmap_parser import parse_nmap_xml, format_for_database
         
         # Simulate nmap output
         nmap_xml = """<?xml version="1.0"?>
@@ -91,13 +91,13 @@ class TestEndToEndWorkflow:
     @pytest.mark.asyncio
     async def test_tool_execution_pipeline(self):
         """Test complete tool execution pipeline."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         import docker.errors
-        from src.ctf_core.platform import PlatformInfo, PlatformType
+        from ctf_core.platform import PlatformInfo, PlatformType
         
         # Mock Docker client with proper exception handling
-        with patch('src.ctf_core.docker_runner.docker') as mock_docker, \
-             patch('src.ctf_core.docker_runner.get_platform') as mock_get_platform:
+        with patch('ctf_core.docker_runner.docker') as mock_docker, \
+             patch('ctf_core.docker_runner.get_platform') as mock_get_platform:
             
             # Set up platform mock
             mock_platform_info = MagicMock(spec=PlatformInfo)
@@ -144,7 +144,7 @@ class TestSecurityControls:
     @pytest.mark.asyncio
     async def test_command_injection_prevention_raises_error(self):
         """Test that command injection raises ValueError."""
-        from src.ctf_core.utils.sanitize import sanitize_command
+        from ctf_core.utils.sanitize import sanitize_command
         
         # Test various injection attempts - should raise ValueError
         injection_attempts = [
@@ -160,7 +160,7 @@ class TestSecurityControls:
     @pytest.mark.asyncio
     async def test_sudo_prompt_detection(self):
         """Test sudo prompt detection works."""
-        from src.ctf_core.utils.sudo_guard import detect_sudo_prompt
+        from ctf_core.utils.sudo_guard import detect_sudo_prompt
         
         test_cases = [
             ("[sudo] password for user:", True),
@@ -177,7 +177,7 @@ class TestSecurityControls:
     @pytest.mark.asyncio
     async def test_network_failure_detection(self):
         """Test network failure detection works."""
-        from src.ctf_core.utils.net_guard import detect_network_failure
+        from ctf_core.utils.net_guard import detect_network_failure
         
         # The function returns a string message for network failures, None otherwise
         test_cases = [
@@ -203,7 +203,7 @@ class TestDatabaseOperations:
     async def test_database_crud_operations(self):
         """Test complete CRUD operations on database."""
         import aiosqlite
-        from src.ctf_core.db import CTFDatabase
+        from ctf_core.db import CTFDatabase
         
         # Use in-memory database for testing
         db = await aiosqlite.connect(":memory:")
@@ -256,12 +256,12 @@ class TestDockerImageVerification:
     @pytest.mark.asyncio
     async def test_verify_images_with_all_images_present(self):
         """Test verify_images returns success when all images exist."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         import docker.errors
-        from src.ctf_core.platform import PlatformInfo, PlatformType
+        from ctf_core.platform import PlatformInfo, PlatformType
 
-        with patch('src.ctf_core.docker_runner.docker') as mock_docker, \
-             patch('src.ctf_core.docker_runner.get_platform') as mock_get_platform:
+        with patch('ctf_core.docker_runner.docker') as mock_docker, \
+             patch('ctf_core.docker_runner.get_platform') as mock_get_platform:
 
             # Set up platform mock
             mock_platform_info = MagicMock(spec=PlatformInfo)
@@ -290,12 +290,12 @@ class TestDockerImageVerification:
     @pytest.mark.asyncio
     async def test_verify_images_with_missing_images(self):
         """Test verify_images returns missing images when they don't exist."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         import docker.errors
-        from src.ctf_core.platform import PlatformInfo, PlatformType
+        from ctf_core.platform import PlatformInfo, PlatformType
 
-        with patch('src.ctf_core.docker_runner.docker') as mock_docker, \
-             patch('src.ctf_core.docker_runner.get_platform') as mock_get_platform:
+        with patch('ctf_core.docker_runner.docker') as mock_docker, \
+             patch('ctf_core.docker_runner.get_platform') as mock_get_platform:
 
             # Set up platform mock
             mock_platform_info = MagicMock(spec=PlatformInfo)
@@ -323,12 +323,12 @@ class TestDockerImageVerification:
 
     def test_list_available_images(self):
         """Test list_available_images returns expected Docker images."""
-        from src.ctf_core.docker_runner import DockerRunner, TOOL_IMAGES
+        from ctf_core.docker_runner import DockerRunner, TOOL_IMAGES
         import docker.errors
-        from src.ctf_core.platform import PlatformInfo, PlatformType
+        from ctf_core.platform import PlatformInfo, PlatformType
 
-        with patch('src.ctf_core.docker_runner.docker') as mock_docker, \
-             patch('src.ctf_core.docker_runner.get_platform') as mock_get_platform:
+        with patch('ctf_core.docker_runner.docker') as mock_docker, \
+             patch('ctf_core.docker_runner.get_platform') as mock_get_platform:
 
             # Set up platform mock
             mock_platform_info = MagicMock(spec=PlatformInfo)

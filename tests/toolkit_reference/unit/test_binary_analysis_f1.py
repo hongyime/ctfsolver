@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.ctf_core.db import init_database, CTFDatabase
-import src.ctf_core.server as srv
+from ctf_core.db import init_database, CTFDatabase
+import ctf_core.server as srv
 
 
 class TestBinaryAnalysisF1:

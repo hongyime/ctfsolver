@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from src.ctf_core.db import init_database, CTFDatabase
-from src.ctf_core.agents.executor import Executor
+from ctf_core.db import init_database, CTFDatabase
+from ctf_core.agents.executor import Executor
 
 NMAP_XML = (
     '<?xml version="1.0"?><nmaprun><host>'

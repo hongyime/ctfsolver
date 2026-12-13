@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-import src.ctf_core.server as srv
+import ctf_core.server as srv
 
 
 def _capture_runner():

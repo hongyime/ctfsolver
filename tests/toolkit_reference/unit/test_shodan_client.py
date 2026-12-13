@@ -11,33 +11,33 @@ class TestShodanClient:
     def test_client_initialization_no_key(self):
         """Test that client initializes without API key."""
         with patch.dict('os.environ', {}, clear=True):
-            from src.ctf_core.utils.shodan_client import ShodanClient
+            from ctf_core.utils.shodan_client import ShodanClient
             client = ShodanClient()
             assert client.is_configured() is False
 
     def test_client_initialization_with_key(self):
         """Test that client initializes with API key."""
         with patch.dict('os.environ', {'SHODAN_API_KEY': 'a' * 32}):
-            from src.ctf_core.utils.shodan_client import ShodanClient
+            from ctf_core.utils.shodan_client import ShodanClient
             client = ShodanClient()
             assert client.is_configured() is True
 
     def test_invalid_key_format(self):
         """Test that invalid key format is detected."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         client = ShodanClient(api_key="invalid-key")
         assert client.is_configured() is False
 
     def test_valid_key_format(self):
         """Test that valid key format is accepted."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         client = ShodanClient(api_key="a" * 32)
         assert client.is_configured() is True
 
     def test_key_from_env_var(self):
         """Test that key is read from environment variable."""
         with patch.dict('os.environ', {'SHODAN_API_KEY': 'b' * 32}):
-            from src.ctf_core.utils.shodan_client import ShodanClient
+            from ctf_core.utils.shodan_client import ShodanClient
             client = ShodanClient()
             assert client.is_configured() is True
             assert client.api_key == 'b' * 32
@@ -45,7 +45,7 @@ class TestShodanClient:
     @patch('requests.Session.get')
     def test_lookup_ip_success(self, mock_get):
         """Test successful IP lookup."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         mock_response = MagicMock()
         mock_response.json.return_value = {
@@ -66,7 +66,7 @@ class TestShodanClient:
     @patch('requests.Session.get')
     def test_search_success(self, mock_get):
         """Test successful search."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         mock_response = MagicMock()
         mock_response.json.return_value = {
@@ -85,7 +85,7 @@ class TestShodanClient:
 
     def test_lookup_without_key_raises(self):
         """Test that lookup without API key raises ValueError."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         client = ShodanClient()
         with pytest.raises(ValueError, match="not configured"):
@@ -93,7 +93,7 @@ class TestShodanClient:
 
     def test_search_without_key_raises(self):
         """Test that search without API key raises ValueError."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         client = ShodanClient()
         with pytest.raises(ValueError, match="not configured"):
@@ -102,7 +102,7 @@ class TestShodanClient:
     @patch('requests.Session.get')
     def test_validate_key_success(self, mock_get):
         """Test key validation with valid key."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         mock_response = MagicMock()
         mock_response.json.return_value = {'plan': 'developer'}
@@ -116,7 +116,7 @@ class TestShodanClient:
 
     def test_validate_key_no_key(self):
         """Test key validation with no key."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         client = ShodanClient()
         is_valid, message = client.validate_key()
@@ -126,7 +126,7 @@ class TestShodanClient:
 
     def test_validate_key_invalid_format(self):
         """Test key validation with invalid format."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         client = ShodanClient(api_key='invalid')
         is_valid, message = client.validate_key()
@@ -137,7 +137,7 @@ class TestShodanClient:
     @patch('requests.Session.get')
     def test_validate_key_api_error(self, mock_get):
         """Test key validation when API returns error."""
-        from src.ctf_core.utils.shodan_client import ShodanClient
+        from ctf_core.utils.shodan_client import ShodanClient
         
         mock_get.side_effect = requests.RequestException("API error")
         

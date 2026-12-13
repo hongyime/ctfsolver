@@ -1,7 +1,7 @@
 """Unit tests for Nmap XML parser."""
 
 import pytest
-from src.ctf_core.parsers.nmap_parser import (
+from ctf_core.parsers.nmap_parser import (
     parse_nmap_xml,
     parse_host,
     parse_port,

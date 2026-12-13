@@ -12,7 +12,7 @@ class TestLogDecision:
     @pytest.mark.asyncio
     async def test_log_decision_basic(self):
         """Test basic decision logging."""
-        from src.ctf_core.db import CTFDatabase
+        from ctf_core.db import CTFDatabase
         
         # Create a temp database
         with tempfile.NamedTemporaryFile(suffix='.db', delete=False) as f:
@@ -55,7 +55,7 @@ class TestLogDecision:
     @pytest.mark.asyncio
     async def test_log_decision_without_confidence_scores(self):
         """Test decision logging without confidence scores."""
-        from src.ctf_core.db import CTFDatabase
+        from ctf_core.db import CTFDatabase
         
         with tempfile.NamedTemporaryFile(suffix='.db', delete=False) as f:
             db_path = Path(f.name)
@@ -94,7 +94,7 @@ class TestLogDecision:
     @pytest.mark.asyncio
     async def test_get_decisions(self):
         """Test getting decision history."""
-        from src.ctf_core.db import CTFDatabase
+        from ctf_core.db import CTFDatabase
         
         with tempfile.NamedTemporaryFile(suffix='.db', delete=False) as f:
             db_path = Path(f.name)

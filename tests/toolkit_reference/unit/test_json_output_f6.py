@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.ctf_core.db import init_database, CTFDatabase
-import src.ctf_core.server as srv
+from ctf_core.db import init_database, CTFDatabase
+import ctf_core.server as srv
 
 NMAP_XML = (
     '<?xml version="1.0"?><nmaprun><host>'
@@ -20,9 +20,11 @@ NMAP_XML = (
 
 class TestJsonOutputF6:
     @pytest.mark.asyncio
-    async def test_run_nmap_json_format(self, tmp_path):
+    async def test_run_nmap_json_format(self, tmp_path, monkeypatch):
         p = tmp_path / "f6.db"
         assert await init_database(p)
+        monkeypatch.setattr(srv, "_workspace_root", lambda: tmp_path)
+        await srv.set_target_scope("10.10.10.9")
         srv.db = CTFDatabase(p)
         await srv.db.connect()
         srv.docker_runner = AsyncMock()

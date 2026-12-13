@@ -7,7 +7,7 @@ These are now in nmap's forbidden_flags (checked before the fallthrough).
 
 import pytest
 
-from src.ctf_core.utils.command_whitelist import get_command_whitelist
+from ctf_core.utils.command_whitelist import get_command_whitelist
 
 
 def _valid(tool, args):

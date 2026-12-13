@@ -17,7 +17,7 @@ class TestDatabaseIdempotency:
     
     def test_init_database_idempotent(self):
         """Initializing database multiple times should succeed."""
-        from src.ctf_core.db import init_database
+        from ctf_core.db import init_database
         
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "test.db"
@@ -37,7 +37,7 @@ class TestDatabaseIdempotency:
     
     def test_insert_target_idempotent(self):
         """Inserting the same target multiple times should be idempotent."""
-        from src.ctf_core.db import CTFDatabase, init_database
+        from ctf_core.db import CTFDatabase, init_database
         
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "test.db"
@@ -63,7 +63,7 @@ class TestDatabaseIdempotency:
     
     def test_insert_service_idempotent(self):
         """Inserting the same service multiple times should be idempotent."""
-        from src.ctf_core.db import CTFDatabase, init_database
+        from ctf_core.db import CTFDatabase, init_database
         
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "test.db"
@@ -98,7 +98,7 @@ class TestDockerRunnerIdempotency:
     
     def test_verify_images_idempotent(self):
         """Verifying images multiple times should produce same result."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
         with patch('docker.from_env') as mock_docker:
             mock_client = MagicMock()
@@ -124,7 +124,7 @@ class TestAutoPrompterIdempotency:
     
     def test_analyze_input_idempotent(self):
         """Analyzing the same input multiple times should produce same result."""
-        from src.ctf_core.agents.auto_prompter import AutoPrompter
+        from ctf_core.agents.auto_prompter import AutoPrompter
         
         prompter = AutoPrompter()
         test_input = "This is a web challenge with SQL injection on http://example.com"
@@ -149,7 +149,7 @@ class TestPlannerIdempotency:
     
     def test_analyze_state_idempotent(self):
         """Analyzing the same state should produce same decision."""
-        from src.ctf_core.agents.planner import Planner
+        from ctf_core.agents.planner import Planner
         
         planner = Planner()
         
@@ -178,7 +178,7 @@ class TestSanitizationIdempotency:
     
     def test_sanitize_command_idempotent(self):
         """Sanitizing the same command multiple times should produce same result."""
-        from src.ctf_core.utils.sanitize import sanitize_command
+        from ctf_core.utils.sanitize import sanitize_command
         
         # Use only whitelisted tools
         test_cases = [
@@ -206,7 +206,7 @@ class TestFlagDetectorIdempotency:
     
     def test_detect_flags_idempotent(self):
         """Detecting flags in the same output should produce same result."""
-        from src.ctf_core.utils.flag_detector import FlagPatternDetector
+        from ctf_core.utils.flag_detector import FlagPatternDetector
         
         detector = FlagPatternDetector()
         test_output = """
@@ -244,7 +244,7 @@ class TestEnvironmentValidationIdempotency:
         # Use source-level inspection instead of importing the module
         # (importing triggers FastMCP decorator which has a Pydantic version conflict)
         # Verify idempotency via the db and docker_runner modules directly
-        from src.ctf_core.db import init_database
+        from ctf_core.db import init_database
         import asyncio, tempfile
         with tempfile.TemporaryDirectory() as tmpdir:
             db_path = Path(tmpdir) / "test.db"

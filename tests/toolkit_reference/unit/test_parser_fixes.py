@@ -1,12 +1,12 @@
 """Regression tests for Sprint-3 parser accuracy fixes (P4-*)."""
 
-from src.ctf_core.parsers.hydra_parser import parse_hydra_output
-from src.ctf_core.parsers.nikto_parser import parse_nikto_output
-from src.ctf_core.parsers.hashcat_parser import parse_hashcat_output
-from src.ctf_core.parsers.nmap_parser import parse_nmap_xml
-from src.ctf_core.parsers.generic_parser import parse_generic_output
-from src.ctf_core.parsers.sqlmap_parser import parse_sqlmap_output
-from src.ctf_core.parsers.masscan_parser import parse_masscan_xml
+from ctf_core.parsers.hydra_parser import parse_hydra_output
+from ctf_core.parsers.nikto_parser import parse_nikto_output
+from ctf_core.parsers.hashcat_parser import parse_hashcat_output
+from ctf_core.parsers.nmap_parser import parse_nmap_xml
+from ctf_core.parsers.generic_parser import parse_generic_output
+from ctf_core.parsers.sqlmap_parser import parse_sqlmap_output
+from ctf_core.parsers.masscan_parser import parse_masscan_xml
 
 
 class TestHydraParserP4_2:

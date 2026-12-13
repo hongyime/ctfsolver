@@ -1,7 +1,7 @@
 """Unit tests for command sanitization."""
 
 import pytest
-from src.ctf_core.utils.sanitize import sanitize_command, validate_tool_args
+from ctf_core.utils.sanitize import sanitize_command, validate_tool_args
 
 
 class TestSanitizeCommand:

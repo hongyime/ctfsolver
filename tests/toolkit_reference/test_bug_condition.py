@@ -17,7 +17,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 # Ensure src is on the path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 
 # ---------------------------------------------------------------------------
@@ -68,7 +68,7 @@ def test_p1_001_feroxbuster_uses_workspace_path():
     Reads the actual source to verify Path.home() is no longer used.
     """
     server_src = (
-        Path(__file__).parent.parent / "src" / "ctf_core" / "server.py"
+        Path(__file__).parent.parent.parent / "src" / "ctf_core" / "server.py"
     ).read_text()
 
     # Find the run_feroxbuster function body
@@ -95,7 +95,7 @@ def test_p1_002_searchsploit_uses_sploit_parser_summary():
     Reads the actual source to verify nmap_parser.generate_summary is not used.
     """
     server_src = (
-        Path(__file__).parent.parent / "src" / "ctf_core" / "server.py"
+        Path(__file__).parent.parent.parent / "src" / "ctf_core" / "server.py"
     ).read_text()
 
     # Find the run_searchsploit function body

@@ -11,8 +11,8 @@ from unittest.mock import patch, MagicMock
 
 def _patched_docker():
     """Context managers + mock client wired so run_tool() reaches containers.run."""
-    p_platform = patch("src.ctf_core.docker_runner.get_platform")
-    p_docker = patch("src.ctf_core.docker_runner.docker")
+    p_platform = patch("ctf_core.docker_runner.get_platform")
+    p_docker = patch("ctf_core.docker_runner.docker")
     return p_platform, p_docker
 
 
@@ -38,7 +38,7 @@ def _wire(mock_platform, mock_docker):
 class TestContainerHardening:
     @pytest.mark.asyncio
     async def test_runs_nonroot_with_limits(self):
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
 
         p_platform, p_docker = _patched_docker()
         with p_platform as mock_platform, p_docker as mock_docker:
@@ -56,7 +56,7 @@ class TestContainerHardening:
 
     @pytest.mark.asyncio
     async def test_nmap_keeps_net_raw_while_nonroot(self):
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
 
         p_platform, p_docker = _patched_docker()
         with p_platform as mock_platform, p_docker as mock_docker:
@@ -71,7 +71,7 @@ class TestContainerHardening:
     @pytest.mark.asyncio
     async def test_offline_tool_has_network_disabled(self):
         """P1-003: offline tools (searchsploit) run with network_disabled=True."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
 
         p_platform, p_docker = _patched_docker()
         with p_platform as mock_platform, p_docker as mock_docker:
@@ -83,7 +83,7 @@ class TestContainerHardening:
     @pytest.mark.asyncio
     async def test_network_tool_keeps_network(self):
         """P1-003: network tools (sqlmap) keep network access."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
 
         p_platform, p_docker = _patched_docker()
         with p_platform as mock_platform, p_docker as mock_docker:

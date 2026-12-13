@@ -13,7 +13,7 @@ class TestMCPProtocolHandshake:
     @pytest.mark.asyncio
     async def test_server_initialization(self):
         """Test MCP server initializes correctly."""
-        from src.ctf_core.server import mcp
+        from ctf_core.server import mcp
         
         assert mcp is not None
         assert hasattr(mcp, 'tool')
@@ -22,7 +22,7 @@ class TestMCPProtocolHandshake:
     @pytest.mark.asyncio
     async def test_tools_are_registered(self):
         """Test that tools are registered with the MCP server."""
-        from src.ctf_core.server import mcp
+        from ctf_core.server import mcp
         
         # Check that the server has tool methods
         # The actual tool definitions are internal to FastMCP
@@ -30,12 +30,12 @@ class TestMCPProtocolHandshake:
         assert has_tools, "MCP server should have tool registration mechanism"
         
         # We can at least verify the server starts
-        assert mcp.name == "ctf-toolkit"
+        assert mcp.name == "ctfsolver"
 
     @pytest.mark.asyncio
     async def test_tool_functions_exist(self):
         """Test that expected tool functions are defined."""
-        from src.ctf_core import server
+        from ctf_core import server
         
         # Check that the tool functions exist as callables
         expected_tools = [
@@ -58,7 +58,7 @@ class TestMCPProtocolHandshake:
     @pytest.mark.asyncio
     async def test_async_tool_execution(self):
         """Test async tool execution works correctly."""
-        from src.ctf_core.agents.auto_prompter import AutoPrompter
+        from ctf_core.agents.auto_prompter import AutoPrompter
         import asyncio
         
         async def test_tool_call():
@@ -75,7 +75,7 @@ class TestMCPMessageFormat:
 
     def test_json_serialization(self):
         """Test that tool responses are JSON serializable."""
-        from src.ctf_core.parsers.nmap_parser import generate_summary
+        from ctf_core.parsers.nmap_parser import generate_summary
         
         parsed_data = {
             "hosts": [
@@ -98,7 +98,7 @@ class TestMCPMessageFormat:
 
     def test_error_handling_format(self):
         """Test error responses follow expected format."""
-        from src.ctf_core.utils.sanitize import sanitize_command
+        from ctf_core.utils.sanitize import sanitize_command
         
         # Test that dangerous commands are rejected
         is_safe, binary, args = sanitize_command("nmap", ["10.10.10.10"])
@@ -112,7 +112,7 @@ class TestMCPLifecycle:
     @pytest.mark.asyncio
     async def test_server_startup(self):
         """Test server starts without errors."""
-        from src.ctf_core.server import main, mcp
+        from ctf_core.server import main, mcp
         
         assert callable(main)
         assert mcp is not None
@@ -120,7 +120,7 @@ class TestMCPLifecycle:
     @pytest.mark.asyncio
     async def test_database_initialization(self):
         """Test database can be initialized."""
-        from src.ctf_core.db import get_database, close_database
+        from ctf_core.db import get_database, close_database
         
         assert callable(get_database)
         assert callable(close_database)

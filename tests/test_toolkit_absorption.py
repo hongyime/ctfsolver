@@ -72,9 +72,12 @@ def test_toolkit_docker_runner_hardening_is_preserved() -> None:
     assert "mem_limit" in text
 
 
-def test_toolkit_reference_tests_were_preserved_but_not_active() -> None:
-    reference_tests = list((repo_root() / "tests" / "toolkit_reference").rglob("*.py"))
+def test_toolkit_reference_tests_were_preserved_but_archived_excluded() -> None:
+    reference_root = repo_root() / "tests" / "toolkit_reference"
+    reference_tests = list(reference_root.rglob("*.py"))
     pyproject = (repo_root() / "pyproject.toml").read_text(encoding="utf-8")
 
     assert len(reference_tests) == 66
-    assert 'norecursedirs = ["toolkit_reference"]' in pyproject
+    assert '"archived"' in pyproject
+    assert 'norecursedirs = ["toolkit_reference"]' not in pyproject
+    assert (reference_root / "DISPOSITIONS.md").is_file()

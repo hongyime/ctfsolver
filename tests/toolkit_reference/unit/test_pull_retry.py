@@ -2,7 +2,7 @@
 
 import pytest
 from unittest.mock import patch, MagicMock
-from src.ctf_core.docker_runner import (
+from ctf_core.docker_runner import (
     DockerRunner,
     MAX_PULL_RETRIES,
     INITIAL_PULL_DELAY,
@@ -16,10 +16,10 @@ class TestPullRetry:
     @pytest.mark.asyncio
     async def test_pull_image_success_first_try(self):
         """Test that pull succeeds on first try without retry."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -45,10 +45,10 @@ class TestPullRetry:
     @pytest.mark.asyncio
     async def test_pull_image_retry_on_failure(self):
         """Test that pull retries on failure."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -79,10 +79,10 @@ class TestPullRetry:
     @pytest.mark.asyncio
     async def test_pull_image_max_retries_exceeded(self):
         """Test that pull fails after max retries."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -109,10 +109,10 @@ class TestPullRetry:
     @pytest.mark.asyncio
     async def test_pull_image_exponential_backoff_delays(self):
         """Test that exponential backoff delays are correct."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
 
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
 
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -131,7 +131,7 @@ class TestPullRetry:
             runner.client.images.pull = MagicMock(side_effect=Exception("Always fails"))
 
             # Patch _interruptible_sleep (replaces time.sleep since TASK 12 refactor)
-            with patch('src.ctf_core.docker_runner._interruptible_sleep') as mock_sleep:
+            with patch('ctf_core.docker_runner._interruptible_sleep') as mock_sleep:
                 result = runner.pull_image("test/image")
 
             # Check exponential backoff delays: 1s, 2s

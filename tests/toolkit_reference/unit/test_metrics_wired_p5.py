@@ -7,10 +7,10 @@ import pytest
 
 @pytest.mark.asyncio
 async def test_tool_run_records_metrics():
-    with patch("src.ctf_core.docker_runner.get_platform") as mp, \
-         patch("src.ctf_core.docker_runner.docker") as md:
-        from src.ctf_core.docker_runner import DockerRunner
-        from src.ctf_core.observability.tracing import get_metrics
+    with patch("ctf_core.docker_runner.get_platform") as mp, \
+         patch("ctf_core.docker_runner.docker") as md:
+        from ctf_core.docker_runner import DockerRunner
+        from ctf_core.observability.tracing import get_metrics
 
         mpi = MagicMock()
         mpi.platform.value = "windows"

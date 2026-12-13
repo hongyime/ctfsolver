@@ -2,7 +2,7 @@
 
 import pytest
 from unittest.mock import patch, MagicMock
-from src.ctf_core.utils.command_whitelist import SecurityLevel
+from ctf_core.utils.command_whitelist import SecurityLevel
 
 
 class TestDynamicConcurrency:
@@ -11,10 +11,10 @@ class TestDynamicConcurrency:
     @pytest.mark.asyncio
     async def test_initial_security_level(self):
         """Test that initial security level is MEDIUM."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             # Set up mocks
             mock_platform_info = MagicMock()
@@ -36,10 +36,10 @@ class TestDynamicConcurrency:
     @pytest.mark.asyncio
     async def test_set_security_level_low(self):
         """Test setting security level to LOW."""
-        from src.ctf_core.docker_runner import DockerRunner, SECURITY_CONCURRENCY_MAP
+        from ctf_core.docker_runner import DockerRunner, SECURITY_CONCURRENCY_MAP
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -61,10 +61,10 @@ class TestDynamicConcurrency:
     @pytest.mark.asyncio
     async def test_set_security_level_high(self):
         """Test setting security level to HIGH."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -86,10 +86,10 @@ class TestDynamicConcurrency:
     @pytest.mark.asyncio
     async def test_set_security_level_paranoid(self):
         """Test setting security level to PARANOID."""
-        from src.ctf_core.docker_runner import DockerRunner
+        from ctf_core.docker_runner import DockerRunner
         
-        with patch('src.ctf_core.docker_runner.get_platform') as mock_platform, \
-             patch('src.ctf_core.docker_runner.docker') as mock_docker:
+        with patch('ctf_core.docker_runner.get_platform') as mock_platform, \
+             patch('ctf_core.docker_runner.docker') as mock_docker:
             
             mock_platform_info = MagicMock()
             mock_platform_info.platform.value = "windows"
@@ -114,7 +114,7 @@ class TestSecurityConcurrencyMap:
 
     def test_concurrency_map_values(self):
         """Test that concurrency map has correct values."""
-        from src.ctf_core.docker_runner import SECURITY_CONCURRENCY_MAP
+        from ctf_core.docker_runner import SECURITY_CONCURRENCY_MAP
         
         assert SECURITY_CONCURRENCY_MAP[SecurityLevel.LOW] == 10
         assert SECURITY_CONCURRENCY_MAP[SecurityLevel.MEDIUM] == 5
@@ -123,7 +123,7 @@ class TestSecurityConcurrencyMap:
 
     def test_higher_security_less_concurrency(self):
         """Test that higher security levels have less concurrency."""
-        from src.ctf_core.docker_runner import SECURITY_CONCURRENCY_MAP
+        from ctf_core.docker_runner import SECURITY_CONCURRENCY_MAP
         
         # LOW > MEDIUM > HIGH > PARANOID in terms of concurrency
         assert SECURITY_CONCURRENCY_MAP[SecurityLevel.LOW] > SECURITY_CONCURRENCY_MAP[SecurityLevel.MEDIUM]
