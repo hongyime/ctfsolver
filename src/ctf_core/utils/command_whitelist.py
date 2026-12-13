@@ -231,8 +231,9 @@ class CommandWhitelist:
         # Extract flag name (without dashes)
         flag_name = flag.lstrip('-').split('=')[0]
         
-        # Check if flag is explicitly forbidden
-        if flag_name in tool.forbidden_flags or flag in tool.forbidden_flags:
+        # Check if flag is explicitly forbidden (normalised so `-e=x` matches `-e`)
+        forbidden_norm = {f.lstrip('-').split('=')[0] for f in tool.forbidden_flags}
+        if flag_name in tool.forbidden_flags or flag in tool.forbidden_flags or flag_name in forbidden_norm:
             return False, f"Flag '{flag}' is forbidden for {tool.name}"
         
         # Check if flag is allowed (check both with and without dash)
