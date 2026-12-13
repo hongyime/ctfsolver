@@ -1,7 +1,6 @@
 """Volatility memory forensics output parser."""
 
 import re
-import json
 import logging
 from typing import Any
 

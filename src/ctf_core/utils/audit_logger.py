@@ -7,7 +7,6 @@ and file access. Extends the base database module with comprehensive audit capab
 import json
 import logging
 from datetime import datetime
-from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import aiosqlite

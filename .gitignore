@@ -49,6 +49,9 @@ venv/
 env/
 .uv-cache/
 
+# Local agent session artifacts
+.omo/
+
 # Streamlit and local editor state
 .streamlit/secrets.toml
 .vscode/

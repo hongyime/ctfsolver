@@ -4,7 +4,7 @@ import dataclasses
 from pathlib import Path
 from typing import Any
 
-from .base import AuthError, ChallengeSummary, PlatformConnector, SubmitResult
+from .base import ChallengeSummary, PlatformConnector, SubmitResult
 
 
 @dataclasses.dataclass

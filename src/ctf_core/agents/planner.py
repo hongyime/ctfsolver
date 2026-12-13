@@ -1,6 +1,6 @@
 """Planner agent for strategy and task delegation."""
 
-from typing import Any, Optional
+from typing import Optional
 from dataclasses import dataclass, field
 import logging
 

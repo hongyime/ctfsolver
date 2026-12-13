@@ -6,13 +6,11 @@ task scheduling to optimize performance and prevent resource exhaustion.
 
 import asyncio
 import logging
-import os
 import psutil
 import time
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Dict, List, Optional, Callable, Awaitable
-from collections import defaultdict
 
 logger = logging.getLogger(__name__)
 

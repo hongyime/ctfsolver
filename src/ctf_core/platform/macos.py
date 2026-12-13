@@ -5,7 +5,7 @@ import sys
 import platform
 import logging
 from pathlib import Path
-from typing import Tuple, Optional
+from typing import Tuple
 
 logger = logging.getLogger(__name__)
 

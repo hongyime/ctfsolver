@@ -3,7 +3,6 @@
 import shlex
 import logging
 import re
-from typing import Optional, List, Tuple
 
 from .command_whitelist import get_command_whitelist, SecurityLevel
 

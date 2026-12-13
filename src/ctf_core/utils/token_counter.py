@@ -1,6 +1,5 @@
 """Token counting and response truncation for MCP tool responses."""
 import os
-from typing import Optional
 
 
 def count_tokens(text: str, model: str = "gpt-4") -> int:
