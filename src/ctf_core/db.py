@@ -5,29 +5,71 @@ import aiosqlite
 import logging
 import os
 from contextlib import asynccontextmanager
-from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
-# Default database path - derived from CTFTOOLKIT_DB_PATH or CTFTOOLKIT_WORKSPACE
-if os.environ.get("CTFTOOLKIT_DB_PATH"):
-    DEFAULT_DB_PATH = Path(os.environ["CTFTOOLKIT_DB_PATH"])
-elif os.environ.get("CTFTOOLKIT_WORKSPACE"):
-    DEFAULT_DB_PATH = Path(os.environ["CTFTOOLKIT_WORKSPACE"]) / "ctf_state.db"
-else:
+def get_default_db_path() -> Path:
+    """Resolve the default DB path lazily; raise only on first use."""
+    db_path_env = os.environ.get("CTFTOOLKIT_DB_PATH", "").strip()
+    if db_path_env:
+        return Path(db_path_env)
+    workdir = (
+        os.environ.get("CTF_WORKDIR", "").strip()
+        or os.environ.get("CTFTOOLKIT_WORKSPACE", "").strip()
+    )
+    if workdir:
+        return Path(workdir) / "ctf_state.db"
     raise EnvironmentError(
         "CTF_WORKDIR / CTFTOOLKIT_WORKSPACE is not set. "
         "Pass --workdir to the launcher or set CTF_WORKDIR."
     )
 
 
+class _LazyDBPath:
+    """Path-like proxy: resolves on use so import never needs env vars."""
+
+    def _path(self) -> Path:
+        override = globals().get("DEFAULT_DB_PATH")
+        if override is not self:
+            return Path(override)
+        return get_default_db_path()
+
+    def __fspath__(self) -> str:
+        return str(self._path())
+
+    def __str__(self) -> str:
+        return str(self._path())
+
+    def __repr__(self) -> str:
+        return f"_LazyDBPath({self._path()!r})"
+
+    @property
+    def parent(self) -> Path:
+        return self._path().parent
+
+    def exists(self) -> bool:
+        return self._path().exists()
+
+    def is_file(self) -> bool:
+        return self._path().is_file()
+
+    def stat(self):
+        return self._path().stat()
+
+    def __truediv__(self, other) -> Path:
+        return self._path() / other
+
+
+DEFAULT_DB_PATH = _LazyDBPath()
+
+
 class CTFDatabase:
     """Async SQLite database wrapper for CTF state management."""
     
-    def __init__(self, db_path: Path = DEFAULT_DB_PATH):
-        self.db_path = db_path
+    def __init__(self, db_path: Path | None = None):
+        self.db_path = Path(db_path) if db_path is not None else get_default_db_path()
         self._db: Optional[aiosqlite.Connection] = None
         self._in_transaction = False
     
@@ -605,7 +647,7 @@ async def get_database() -> CTFDatabase:
         _db_init_lock = asyncio.Lock()
     async with _db_init_lock:
         if _db_instance is None:
-            _db_instance = CTFDatabase(DEFAULT_DB_PATH)
+            _db_instance = CTFDatabase()
             await _db_instance.connect()
     return _db_instance
 
@@ -632,8 +674,8 @@ async def init_database(db_path: Optional[Path] = None) -> bool:
         True if initialization succeeded, False otherwise
     """
     if db_path is None:
-        db_path = DEFAULT_DB_PATH
-    
+        db_path = get_default_db_path()
+
     try:
         # Ensure parent directory exists
         db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -781,7 +823,7 @@ async def _apply_migrations(db: aiosqlite.Connection) -> None:
 async def migrate_database(db_path: Optional[Path] = None) -> bool:
     """Open an existing DB and apply any pending migrations (P2-005)."""
     if db_path is None:
-        db_path = DEFAULT_DB_PATH
+        db_path = get_default_db_path()
     try:
         async with aiosqlite.connect(db_path) as db:
             await _apply_migrations(db)
