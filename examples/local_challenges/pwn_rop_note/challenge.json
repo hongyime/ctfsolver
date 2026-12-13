@@ -1,0 +1,11 @@
+{
+  "description": "Toy notes mention a ROP chain, ret2win gadget, and bad-char restrictions.",
+  "id": "pwn-rop-note",
+  "safe_fixture": true,
+  "artifacts": [
+    "files/notes.txt"
+  ],
+  "category": "pwn",
+  "title": "Pwn ROP Note",
+  "target": ""
+}

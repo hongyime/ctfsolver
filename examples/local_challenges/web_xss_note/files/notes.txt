@@ -1,0 +1,4 @@
+Reflected XSS notes: user input echoes into the page without encoding.
+DOM sinks: innerHTML assignment with location.hash data.
+Script context: breaking out of a JS string needs context-aware encoding.
+Cookie is HttpOnly; the flag is in the admin page DOM.

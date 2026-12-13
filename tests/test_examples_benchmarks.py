@@ -64,10 +64,15 @@ def test_local_example_challenges_are_safe_and_cover_required_categories() -> No
     assert REQUIRED_CATEGORIES <= categories
     assert set(challenges) == {
         "crypto-toy-rsa",
+        "crypto-xor-note",
         "forensics-packet-note",
+        "forensics-timeline-note",
+        "pwn-rop-note",
         "pwn-stack-note",
+        "re-elf-note",
         "re-wasm-checker",
         "web-hidden-login",
+        "web-xss-note",
     }
 
     for challenge_path, data in challenges.values():

@@ -1,0 +1,4 @@
+Repeating-key XOR cipher notes.
+Known plaintext prefix is the flag format header.
+Frequency analysis and crib dragging recover the key.
+Ciphertext is hex encoded in the challenge statement.

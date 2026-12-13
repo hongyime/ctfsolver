@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "benchmarks": [
     {
       "id": "web-hidden-login-routing",
@@ -23,6 +23,22 @@
           "toy_jwt cookie",
           "hidden route /admin-preview"
         ]
+      },
+      "expectations": {
+        "expected_challenge_category": "web",
+        "expected_triage_category": "web",
+        "suggested_tools_include": [
+          "run_sqlmap",
+          "run_jwt_tool",
+          "run_ffuf"
+        ],
+        "triage_tools_include": [
+          "run_sqlmap",
+          "run_jwt_tool",
+          "run_feroxbuster"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
       }
     },
     {
@@ -47,6 +63,22 @@
           "verify function constraints",
           "z3"
         ]
+      },
+      "expectations": {
+        "expected_challenge_category": "re",
+        "expected_triage_category": "re",
+        "suggested_tools_include": [
+          "run_wasm2wat",
+          "run_z3",
+          "run_binary_analysis"
+        ],
+        "triage_tools_include": [
+          "run_wasm2wat",
+          "run_z3",
+          "run_binary_analysis"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
       }
     },
     {
@@ -71,6 +103,22 @@
           "ciphertext",
           "fermat factorization"
         ]
+      },
+      "expectations": {
+        "expected_challenge_category": "crypto",
+        "expected_triage_category": "crypto",
+        "suggested_tools_include": [
+          "run_rsactftool",
+          "run_sage",
+          "run_z3"
+        ],
+        "triage_tools_include": [
+          "run_rsactftool",
+          "run_sage",
+          "run_z3"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
       }
     },
     {
@@ -94,6 +142,22 @@
           "stack overflow canary disabled",
           "ROP gadget hunt ret2libc libc lookup"
         ]
+      },
+      "expectations": {
+        "expected_challenge_category": "pwn",
+        "expected_triage_category": "re",
+        "suggested_tools_include": [
+          "run_ropgadget",
+          "run_pwntools",
+          "gdb_start"
+        ],
+        "triage_tools_include": [
+          "run_ropgadget",
+          "run_pwntools",
+          "gdb_start"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
       }
     },
     {
@@ -118,6 +182,207 @@
           "dns anomaly",
           "extracted png hidden flag"
         ]
+      },
+      "expectations": {
+        "expected_challenge_category": "forensics",
+        "expected_triage_category": "forensics",
+        "suggested_tools_include": [
+          "extract_usb_hid_pcap",
+          "run_zsteg",
+          "start_scan"
+        ],
+        "triage_tools_include": [
+          "extract_usb_hid_pcap",
+          "run_zsteg",
+          "start_scan"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
+      }
+    },
+    {
+      "id": "web-xss-note-routing",
+      "challenge_id": "web-xss-note",
+      "challenge_path": "examples/local_challenges/web_xss_note/challenge.json",
+      "artifact_path": "examples/local_challenges/web_xss_note/files/notes.txt",
+      "measurements": [
+        "triage_artifact",
+        "suggest_next_tools"
+      ],
+      "suggestion_input": {
+        "description": "Reflected XSS notes: user input echoes into the page without encoding. DOM sinks innerHTML location.hash. Script context breaking out of a JS string. HttpOnly cookie admin page DOM flag.",
+        "category": "web",
+        "target": "",
+        "files": [
+          "web-xss-note/files/notes.txt"
+        ],
+        "findings": [
+          "xss reflected dom innerHTML script context"
+        ]
+      },
+      "expectations": {
+        "expected_challenge_category": "web",
+        "expected_triage_category": "web",
+        "suggested_tools_include": [
+          "run_ffuf",
+          "run_nuclei",
+          "run_sqlmap"
+        ],
+        "triage_tools_include": [
+          "run_ffuf",
+          "run_nuclei",
+          "run_sqlmap"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
+      }
+    },
+    {
+      "id": "crypto-xor-note-routing",
+      "challenge_id": "crypto-xor-note",
+      "challenge_path": "examples/local_challenges/crypto_xor_note/challenge.json",
+      "artifact_path": "examples/local_challenges/crypto_xor_note/files/notes.txt",
+      "measurements": [
+        "triage_artifact",
+        "suggest_next_tools"
+      ],
+      "suggestion_input": {
+        "description": "Repeating-key XOR cipher notes. Known plaintext prefix is the flag format header. Frequency analysis and crib dragging recover the key. Ciphertext hex encoded.",
+        "category": "crypto",
+        "target": "",
+        "files": [
+          "crypto-xor-note/files/notes.txt"
+        ],
+        "findings": [
+          "repeating key xor known plaintext frequency analysis"
+        ]
+      },
+      "expectations": {
+        "expected_challenge_category": "crypto",
+        "expected_triage_category": "crypto",
+        "suggested_tools_include": [
+          "run_sage",
+          "run_z3",
+          "run_lll"
+        ],
+        "triage_tools_include": [
+          "run_sage",
+          "run_z3",
+          "run_lll"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
+      }
+    },
+    {
+      "id": "forensics-timeline-note-routing",
+      "challenge_id": "forensics-timeline-note",
+      "challenge_path": "examples/local_challenges/forensics_timeline_note/challenge.json",
+      "artifact_path": "examples/local_challenges/forensics_timeline_note/files/notes.txt",
+      "measurements": [
+        "triage_artifact",
+        "suggest_next_tools"
+      ],
+      "suggestion_input": {
+        "description": "Disk image timeline reconstruction notes. Deleted files in unallocated space. Registry artefacts persistence key last-run times. Super-timeline MFT registry logs.",
+        "category": "forensics",
+        "target": "",
+        "files": [
+          "forensics-timeline-note/files/notes.txt"
+        ],
+        "findings": [
+          "disk image timeline deleted files registry artefacts"
+        ]
+      },
+      "expectations": {
+        "expected_challenge_category": "forensics",
+        "expected_triage_category": "",
+        "suggested_tools_include": [
+          "decode_stego",
+          "run_zsteg",
+          "extract_usb_hid_pcap"
+        ],
+        "triage_tools_include": [
+          "decode_stego",
+          "run_stegseek",
+          "run_zsteg"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
+      }
+    },
+    {
+      "id": "pwn-rop-note-routing",
+      "challenge_id": "pwn-rop-note",
+      "challenge_path": "examples/local_challenges/pwn_rop_note/challenge.json",
+      "artifact_path": "examples/local_challenges/pwn_rop_note/files/notes.txt",
+      "measurements": [
+        "triage_artifact",
+        "suggest_next_tools"
+      ],
+      "suggestion_input": {
+        "description": "ROP chain notes for a 64-bit binary. ret2win gadget calls the win function. Bad characters block part of the chain. Gadget search pop rdi ret.",
+        "category": "pwn",
+        "target": "",
+        "files": [
+          "pwn-rop-note/files/notes.txt"
+        ],
+        "findings": [
+          "rop chain ret2win gadget bad characters"
+        ]
+      },
+      "expectations": {
+        "expected_challenge_category": "pwn",
+        "expected_triage_category": "re",
+        "suggested_tools_include": [
+          "run_ropgadget",
+          "run_pwntools",
+          "gdb_start"
+        ],
+        "triage_tools_include": [
+          "run_ropgadget",
+          "run_pwntools",
+          "gdb_start"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
+      }
+    },
+    {
+      "id": "re-elf-note-routing",
+      "challenge_id": "re-elf-note",
+      "challenge_path": "examples/local_challenges/re_elf_note/challenge.json",
+      "artifact_path": "examples/local_challenges/re_elf_note/files/notes.txt",
+      "measurements": [
+        "triage_artifact",
+        "suggest_next_tools"
+      ],
+      "suggestion_input": {
+        "description": "Stripped ELF reversing notes. Checker compares input against intertwined constants. Ghidra decompilation validation loop. Strings symbols flag check function.",
+        "category": "re",
+        "target": "",
+        "files": [
+          "re-elf-note/files/notes.txt"
+        ],
+        "findings": [
+          "stripped elf ghidra decompilation checker symbols"
+        ]
+      },
+      "expectations": {
+        "expected_challenge_category": "re",
+        "expected_triage_category": "re",
+        "suggested_tools_include": [
+          "run_binary_analysis",
+          "run_ghidra",
+          "run_rizin"
+        ],
+        "triage_tools_include": [
+          "run_binary_analysis",
+          "run_ghidra",
+          "run_rizin"
+        ],
+        "minimum_suggested_hits": 3,
+        "minimum_triage_hits": 3
       }
     }
   ]

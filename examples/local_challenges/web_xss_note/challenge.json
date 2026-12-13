@@ -1,0 +1,11 @@
+{
+  "description": "Toy notes mention reflected XSS, DOM sinks, and script-context encoding clues.",
+  "id": "web-xss-note",
+  "safe_fixture": true,
+  "artifacts": [
+    "files/notes.txt"
+  ],
+  "category": "web",
+  "title": "Web XSS Note",
+  "target": ""
+}

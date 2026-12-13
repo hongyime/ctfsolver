@@ -1,0 +1,4 @@
+Disk image timeline reconstruction notes.
+Deleted files remain in unallocated space.
+Registry artefacts show the persistence key and last-run times.
+Super-timeline correlates MFT, registry, and log evidence.

@@ -1,0 +1,4 @@
+Stripped ELF reversing notes.
+The checker compares input against intertwined constants.
+Ghidra decompilation shows the validation loop.
+Strings and symbols hint at the flag check function.

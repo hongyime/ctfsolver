@@ -1,0 +1,11 @@
+{
+  "description": "Toy notes mention a stripped ELF, symbols, and Ghidra decompilation of a checker.",
+  "id": "re-elf-note",
+  "safe_fixture": true,
+  "artifacts": [
+    "files/notes.txt"
+  ],
+  "category": "re",
+  "title": "RE ELF Note",
+  "target": ""
+}

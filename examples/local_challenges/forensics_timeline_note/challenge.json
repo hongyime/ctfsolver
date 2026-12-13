@@ -1,0 +1,11 @@
+{
+  "description": "Toy notes mention a disk image timeline, deleted files, and registry artefacts.",
+  "id": "forensics-timeline-note",
+  "safe_fixture": true,
+  "artifacts": [
+    "files/notes.txt"
+  ],
+  "category": "forensics",
+  "title": "Forensics Timeline Note",
+  "target": ""
+}

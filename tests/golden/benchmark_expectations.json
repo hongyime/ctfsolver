@@ -80,6 +80,86 @@
       ],
       "minimum_suggested_hits": 3,
       "minimum_triage_hits": 3
+    },
+    "web-xss-note-routing": {
+      "expected_challenge_category": "web",
+      "expected_triage_category": "web",
+      "suggested_tools_include": [
+        "run_ffuf",
+        "run_nuclei",
+        "run_sqlmap"
+      ],
+      "triage_tools_include": [
+        "run_ffuf",
+        "run_nuclei",
+        "run_sqlmap"
+      ],
+      "minimum_suggested_hits": 3,
+      "minimum_triage_hits": 3
+    },
+    "crypto-xor-note-routing": {
+      "expected_challenge_category": "crypto",
+      "expected_triage_category": "crypto",
+      "suggested_tools_include": [
+        "run_sage",
+        "run_z3",
+        "run_lll"
+      ],
+      "triage_tools_include": [
+        "run_sage",
+        "run_z3",
+        "run_lll"
+      ],
+      "minimum_suggested_hits": 3,
+      "minimum_triage_hits": 3
+    },
+    "forensics-timeline-note-routing": {
+      "expected_challenge_category": "forensics",
+      "expected_triage_category": "",
+      "suggested_tools_include": [
+        "decode_stego",
+        "run_zsteg",
+        "extract_usb_hid_pcap"
+      ],
+      "triage_tools_include": [
+        "decode_stego",
+        "run_stegseek",
+        "run_zsteg"
+      ],
+      "minimum_suggested_hits": 3,
+      "minimum_triage_hits": 3
+    },
+    "pwn-rop-note-routing": {
+      "expected_challenge_category": "pwn",
+      "expected_triage_category": "re",
+      "suggested_tools_include": [
+        "run_ropgadget",
+        "run_pwntools",
+        "gdb_start"
+      ],
+      "triage_tools_include": [
+        "run_ropgadget",
+        "run_pwntools",
+        "gdb_start"
+      ],
+      "minimum_suggested_hits": 3,
+      "minimum_triage_hits": 3
+    },
+    "re-elf-note-routing": {
+      "expected_challenge_category": "re",
+      "expected_triage_category": "re",
+      "suggested_tools_include": [
+        "run_binary_analysis",
+        "run_ghidra",
+        "run_rizin"
+      ],
+      "triage_tools_include": [
+        "run_binary_analysis",
+        "run_ghidra",
+        "run_rizin"
+      ],
+      "minimum_suggested_hits": 3,
+      "minimum_triage_hits": 3
     }
   }
 }

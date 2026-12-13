@@ -1,0 +1,11 @@
+{
+  "description": "Toy notes mention repeating-key XOR, known plaintext, and frequency analysis.",
+  "id": "crypto-xor-note",
+  "safe_fixture": true,
+  "artifacts": [
+    "files/notes.txt"
+  ],
+  "category": "crypto",
+  "title": "Crypto XOR Note",
+  "target": ""
+}

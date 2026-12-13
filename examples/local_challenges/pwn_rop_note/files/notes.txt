@@ -1,0 +1,4 @@
+ROP chain notes for a 64-bit binary.
+A ret2win gadget calls the win function directly.
+Bad characters in the input block part of the chain.
+Gadget search finds pop rdi followed by ret.
