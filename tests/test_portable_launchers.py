@@ -104,6 +104,20 @@ class ShellLauncherTests(unittest.TestCase):
                 ])
                 self.assertEqual(calls[0]["env"]["CTF_HARNESS_AGENT_MCP_URL"], "http://127.0.0.1:8000/mcp")
 
+    def test_dashboard_consumes_workdir_and_port_flags(self):
+        workdir = str(self.root / "work dir with spaces")
+        calls = self.run_script("start_full.sh", [
+            "--workdir", workdir, "--port", "8123", "--server.port", "8502",
+        ])
+        self.assertEqual(len(calls), 1)
+        argv = calls[0]["args"]
+        self.assertNotIn("--workdir", argv)
+        self.assertNotIn("--port", argv)
+        self.assertNotIn(workdir, argv)
+        self.assertEqual(argv[-2:], ["--server.port", "8502"])
+        self.assertEqual(calls[0]["env"]["CTFTOOLKIT_WORKSPACE"], workdir)
+        self.assertEqual(calls[0]["env"]["CTF_HARNESS_AGENT_MCP_URL"], "http://127.0.0.1:8123/mcp")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -82,3 +82,4 @@ Added the missing labels configuration referenced by the existing pull-request-t
 2026-10-12: Read-only VirusTotal API retrieval of the referenced 145-node public graph found no ProtonMail domain node; the current protonmail.com report dhash differs from the saved 2020 historical candidate. Kept 5.4.1 unverified and left the local answer unchanged.
 
 - 2026-12-13 Full-send Wave 0: canonical CTF_WORKDIR + lazy DB resolution chosen (env merges, no behavior change) because import-time failures blocked hermetic tests and the only red test; .omo session artifacts retired to stop diff noise.
+- 2026-12-13 Wave 1: normalized forbidden-flag comparison in command_whitelist (equals-form bypass was real) and anchored volatility pslist regex; golden tests pin parser contracts rather than refactoring duplicated parser shapes.

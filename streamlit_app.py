@@ -241,9 +241,15 @@ def render_sidebar(harness: dict[str, Any]) -> None:
     # ------------------------------------------------------------------
     # Workspace — pre-fill from saved config on first load
     # ------------------------------------------------------------------
+    if "_saved_cfg" not in st.session_state:
+        st.session_state["_saved_cfg"] = _read_session_config()
+    _saved_cfg = st.session_state["_saved_cfg"]
     if "output_dir" not in st.session_state:
-        _saved_cfg = _read_session_config()
         st.session_state["output_dir"] = _saved_cfg.get("workdir") or DEFAULT_OUTPUT_DIR
+    if "platform" not in st.session_state:
+        st.session_state["platform"] = _saved_cfg.get("platform") or "ctfd"
+    if "ctfd_url" not in st.session_state:
+        st.session_state["ctfd_url"] = _saved_cfg.get("platform_url") or "https://ctfd.nusgreyhats.org/challenges"
 
     workdir = st.sidebar.text_input(
         "Workspace",
