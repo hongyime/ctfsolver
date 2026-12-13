@@ -7,6 +7,7 @@ import shlex
 import shutil
 import subprocess
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import DEFAULT_CODEX_MODEL, DEFAULT_CTF_IMAGE, DEFAULT_DOCKERFILE, DEFAULT_KIRO_MODEL, DEFAULT_OPENCODE_MODEL, load_dotenv
@@ -19,6 +20,36 @@ PROMPT_FILENAME = ".ctf-harness-current-prompt.md"
 NO_OUTPUT_NOTICE_SECONDS = 60
 OUTPUT_BUFFER_LIMIT = 500_000
 AGENT_MCP_SERVER_NAME = "ctfsolver"
+RUN_EVENTS_FILENAME = "run-events.jsonl"
+RUN_EVENT_SCHEMA_VERSION = 1
+
+
+def emit_run_event(
+    challenge_dir: Path,
+    run_id: str | None,
+    agent: str,
+    action: str,
+    event: str,
+    **extra: object,
+) -> dict:
+    path = challenge_dir / RUN_EVENTS_FILENAME
+    seq = 0
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            seq = sum(1 for _ in fh)
+    record = {
+        "schema": RUN_EVENT_SCHEMA_VERSION,
+        "seq": seq + 1,
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_id,
+        "agent": agent,
+        "action": action,
+        "event": event,
+        **extra,
+    }
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record) + "\n")
+    return record
 
 
 def host_codex_auth_path() -> Path:
@@ -787,6 +818,8 @@ def run_streaming_agent(
     env_summary: str,
     log_filename: str,
     last_filename: str,
+    runner=None,
+    timeout_s: float | None = None,
 ) -> int:
     """Run the containerised agent, streaming its stdout to log + last-message files.
 
@@ -809,8 +842,20 @@ def run_streaming_agent(
     masked_command = mask_command(command)
     run_id = record_run_start(challenge_dir, challenge, agent, action, masked_command, log_path, last_path)
     printable = " ".join(subprocess.list2cmdline([part]) for part in masked_command)
+    emit_run_event(challenge_dir, run_id, agent, action, "started", log=log_filename, last=last_filename)
+    emit_run_event(challenge_dir, run_id, agent, action, "command", command=printable)
     output = bytearray()
     returncode = 1
+    if timeout_s is None:
+        _env_timeout = os.environ.get("CTF_HARNESS_AGENT_TIMEOUT_S", "").strip()
+        if _env_timeout:
+            try:
+                timeout_s = float(_env_timeout)
+            except ValueError:
+                timeout_s = None
+    deadline = time.monotonic() + timeout_s if timeout_s and timeout_s > 0 else None
+    timed_out = False
+    cancelled = False
 
     def _reader(pipe, q: "_queue.Queue[bytes | None]") -> None:
         """Blocking read loop on the child's stdout, pushing chunks to a queue.
@@ -830,7 +875,7 @@ def run_streaming_agent(
         log.write(f"$ {printable}\n\n".encode())
         log.flush()
 
-        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        process = runner(command) if runner is not None else subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         assert process.stdout is not None
         chunk_queue: "_queue.Queue[bytes | None]" = _queue.Queue()
         reader_thread = _threading.Thread(
@@ -844,6 +889,16 @@ def run_streaming_agent(
         eof_seen = False
         while True:
             now = time.monotonic()
+            if deadline is not None and not timed_out and now >= deadline:
+                timed_out = True
+                try:
+                    process.kill()
+                except Exception:
+                    try:
+                        process.terminate()
+                    except Exception:
+                        pass
+                break
             if now >= next_heartbeat:
                 record_run_heartbeat(challenge_dir, run_id)
                 next_heartbeat = now + 5
@@ -860,6 +915,16 @@ def run_streaming_agent(
 
             try:
                 chunk = chunk_queue.get(timeout=0.5)
+            except KeyboardInterrupt:
+                cancelled = True
+                try:
+                    process.kill()
+                except Exception:
+                    try:
+                        process.terminate()
+                    except Exception:
+                        pass
+                break
             except Exception:
                 chunk = None
                 # Timeout — no chunk this iteration. Fall through to poll below.
@@ -905,6 +970,17 @@ def run_streaming_agent(
             log.write(warning)
             last_path.write_bytes(warning)
     record_run_finish(challenge_dir, run_id, returncode, log_path, last_path)
+    if cancelled:
+        terminal = "cancelled"
+    elif timed_out:
+        terminal = "timeout"
+    elif returncode == 0:
+        terminal = "finished"
+    else:
+        terminal = "failed"
+    emit_run_event(challenge_dir, run_id, agent, action, terminal, exit_code=returncode, log=log_filename, last=last_filename)
+    if cancelled:
+        raise KeyboardInterrupt
     return returncode
 
 
@@ -1142,6 +1218,7 @@ def run_auto_with_fallback(
             rc = AGENT_DISPATCH[agent](challenge_dir, action, message)
         except HarnessError as e:
             attempts.append((agent, -1, f"HarnessError: {e}"))
+            emit_run_event(challenge_dir, None, agent, action, "fallback", reason=f"HarnessError: {e}", from_agent=agent)
             continue
         if rc == 0:
             attempts.append((agent, rc, "success"))
@@ -1150,6 +1227,7 @@ def run_auto_with_fallback(
         is_infra, signal = _log_indicates_infra_failure(challenge_dir, agent)
         if is_infra:
             attempts.append((agent, rc, f"infra: {signal!r}"))
+            emit_run_event(challenge_dir, None, agent, action, "fallback", reason=f"infra: {signal!r}", from_agent=agent)
             continue
         # Non-infra failure — the agent tried, don't retry with another
         attempts.append((agent, rc, "agent tried but did not solve; not retrying"))
