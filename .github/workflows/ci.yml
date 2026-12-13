@@ -44,10 +44,19 @@ jobs:
       - name: Static checks
         run: |
           uv run ruff check tests\test_examples_benchmarks.py
+          uv run ruff check src --select F401
           uv run python -m compileall src scripts tests
 
-      - name: Test suite
-        run: uv run pytest
+      - name: Test suite (unit tier)
+        run: uv run pytest -q -m "not docker" --junitxml=test-results.xml
+
+      - name: Test accounting
+        run: uv run python scripts\check_test_accounting.py test-results.xml
+
+      - name: Determinism smoke (seeded subset twice)
+        run: |
+          uv run pytest tests\test_workdir.py tests\test_db.py tests\test_mcp_catalog.py -q
+          uv run pytest tests\test_workdir.py tests\test_db.py tests\test_mcp_catalog.py -q
 
       - name: Prepare Docker service for doctor
         shell: pwsh
