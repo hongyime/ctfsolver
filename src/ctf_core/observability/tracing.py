@@ -430,6 +430,81 @@ class ExecutionReplayer:
         return replayed
 
 
+def load_run_ledger(path) -> List[Dict]:
+    ledger_path = Path(path)
+    records: List[Dict] = []
+    seen_seq: set[int] = set()
+    with ledger_path.open(encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    f"truncated ledger at line {line_number} (last good seq: "
+                    f"{records[-1].get('seq') if records else None}): {exc}"
+                ) from exc
+            seq = record.get("seq")
+            if isinstance(seq, int):
+                if seq in seen_seq:
+                    raise ValueError(f"duplicate ledger seq {seq} at line {line_number}")
+                seen_seq.add(seq)
+            records.append(record)
+    records.sort(key=lambda r: r.get("seq") if isinstance(r.get("seq"), int) else 0)
+    return records
+
+
+def replay_run_events(events: List[Dict]) -> List[Dict]:
+    normalized = []
+    for record in sorted(events, key=lambda r: r.get("seq") if isinstance(r.get("seq"), int) else 0):
+        normalized.append({
+            "seq": record.get("seq"),
+            "run_id": record.get("run_id"),
+            "agent": record.get("agent"),
+            "action": record.get("action"),
+            "event": record.get("event"),
+            "exit_code": record.get("exit_code"),
+            "ts": record.get("ts"),
+        })
+    return normalized
+
+
+def load_ledger_into_replayer(replayer: ExecutionReplayer, path, session_id: Optional[str] = None) -> Dict:
+    records = load_run_ledger(path)
+    session = replayer.start_recording(session_id)
+    for record in records:
+        replayer.record_event(str(record.get("event")), record, session_id=session)
+    recording = replayer.stop_recording(session)
+    if recording is None:
+        raise ValueError(f"failed to record ledger replay session {session}")
+    return recording
+
+
+def _compare_key(record: Dict) -> tuple:
+    return (record.get("event"), record.get("agent"), record.get("action"), record.get("exit_code"))
+
+
+def compare_run_ledgers(events_a: List[Dict], events_b: List[Dict]) -> Dict:
+    norm_a = replay_run_events(events_a)
+    norm_b = replay_run_events(events_b)
+    limit = max(len(norm_a), len(norm_b))
+    for index in range(limit):
+        left = norm_a[index] if index < len(norm_a) else None
+        right = norm_b[index] if index < len(norm_b) else None
+        if left is None or right is None or _compare_key(left) != _compare_key(right):
+            lo = max(0, index - 2)
+            return {
+                "identical": False,
+                "first_divergence": index,
+                "a": left,
+                "b": right,
+                "context_a": norm_a[lo:index + 1],
+                "context_b": norm_b[lo:index + 1],
+            }
+    return {"identical": True, "first_divergence": None, "a": None, "b": None, "context_a": [], "context_b": []}
+
+
 # Global instances
 _tracer: Optional[Tracer] = None
 _metrics: Optional[MetricsCollector] = None

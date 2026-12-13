@@ -86,3 +86,4 @@ Added the missing labels configuration referenced by the existing pull-request-t
 - 2026-12-13 Wave 2: event ledger schema frozen at v1 (Spec 12/13 depend on it); MCP domain split deferred because server.py churn is 4 commits since absorption and tools share globals — catalog snapshot guards drift instead.
 - 2026-12-13 Specs 8+19: reference tests unexcluded after import/patch-target migration (353 pass); hang-prone live suites archived explicitly instead of silently excluded — dispositions recorded per file.
 - 2026-12-13 Spec 9: measured 6/7 images (warm rebuilds 0.4-2.3% of cold) — no Dockerfile optimization justified; sage deferred as lazy 2.5GB opt-in per docker_runner design.
+- 2026-12-13 Wave 4 (12/13/10): sequence numbers are authoritative for replay (wall-clock ordering flakes); reconcile never kills containers — classify-only for running/foreign, terminal ledger event only for interrupted runs.

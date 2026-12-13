@@ -47,7 +47,8 @@ the bounded SMB runtime check remains pending. No image rebuild is required.
 Wave 0 of 19 approved tasks complete: Spec 18 cleanup (.omo untracked, F401=0), Spec 2 hermetic workdir tests, Spec 17 CTF_WORKDIR canonical (legacy alias warns), Spec 5 lazy DB path + tests/test_db.py. Full suite 169 pass / 3 skip / 0 fail.
 Wave 1 complete: Spec 1 launcher argv + AppTest, Spec 14 connector contracts, Spec 6 guard matrix (fixed equals-form forbidden-flag bypass in command_whitelist), Spec 15 parser goldens 14x3 (fixed volatility name truncation + sqlmap Type capture). Full suite 397 pass / 4 skip / 0 fail.
 Wave 2 complete: Spec 3 run-event ledger v1 (JSONL, fake-runner tests), Spec 7 evidence provenance + writeup integrity section, Spec 16 doctor --json + remediation codes, Spec 4 MCP catalog snapshot (domain split deferred, low churn). Full suite 414 pass / 4 skip / 0 fail.
-Wave 3 complete: Spec 8 dry-run (9/9 chains), Spec 19 reference reconciliation (353p/7s, 9 archived), Spec 9 image baseline (6/7 measured, sage deferred). Next: Wave 4 (Specs 12, 13, 10, 11). Specs + plan in docs/specs/. Nothing waits on Bryan.
+Wave 3 complete: Spec 8 dry-run (9/9 chains), Spec 19 reference reconciliation (353p/7s, 9 archived), Spec 9 image baseline (6/7 measured, sage deferred).
+Wave 4 nearly complete: Spec 12 ledger replay/compare, Spec 13 classify/reconcile/resume, Spec 10 CI unit/docker tiers + accounting + determinism smoke. Remaining: Spec 11 benchmark pack, final full-suite + push verification. Specs + plan in docs/specs/. Nothing waits on Bryan.
 
 <!-- MOLT_AUTO_START -->
 ## Auto State
