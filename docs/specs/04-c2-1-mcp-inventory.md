@@ -35,3 +35,6 @@ Risk: big-bang refactor - forbidden. Inventory first, extract ≤2 domains, each
 
 ## Definition of done
 - [ ] Catalog generated + snapshot test in CI; [ ] ≤2 domain extractions with zero behavior change (surface tests green); [ ] `server.py` line count reduced only where extracted.
+
+## Implementation note (2026-12-13, full-send)
+Slice 1 landed: src/ctf_core/mcp_catalog.py, scripts/generate_mcp_catalog.py, snapshot 	ests/golden/mcp_tool_catalog.json, tests/test_mcp_catalog.py. Slice 2 (domain split) deferred: git log --oneline -20 -- src/ctf_core/server.py shows only 4 commits since absorption and tools share module globals (db/docker_runner), so extraction risk outweighs value now. Revisit when churn rises; catalog guards drift meanwhile.

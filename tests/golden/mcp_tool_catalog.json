@@ -1,0 +1,2827 @@
+{
+  "count": 114,
+  "schema_version": 1,
+  "tools": [
+    {
+      "description": "Append a note to a case WRITEUP.md.",
+      "name": "add_case_note",
+      "parameters": {
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector",
+          "note"
+        ],
+        "title": "add_case_noteArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector",
+        "note"
+      ]
+    },
+    {
+      "description": "Analyze a CTF challenge description and identify category.\n    \n    Args:\n        user_input: User's description of the challenge\n        \n    Returns:\n        Analysis results with category and extracted information",
+      "name": "analyze_challenge",
+      "parameters": {
+        "properties": {
+          "user_input": {
+            "title": "User Input",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_input"
+        ],
+        "title": "analyze_challengeArguments",
+        "type": "object"
+      },
+      "required": [
+        "user_input"
+      ]
+    },
+    {
+      "description": "Attach a host artifact to a case's artifacts directory with path safety.",
+      "name": "attach_case_artifact",
+      "parameters": {
+        "properties": {
+          "dest_name": {
+            "default": "",
+            "title": "Dest Name",
+            "type": "string"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          },
+          "src_path": {
+            "title": "Src Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector",
+          "src_path"
+        ],
+        "title": "attach_case_artifactArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector",
+        "src_path"
+      ]
+    },
+    {
+      "description": "Build one image (e.g. 'ctf-re', 'ctf-sage') in the BACKGROUND and return a job_id.\n\n    Heavy images (Ghidra ~5GB, Sage ~2.5GB) take many minutes and would exceed the\n    tool-call timeout if built inline. Poll with get_build_status(job_id).",
+      "name": "build_image",
+      "parameters": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "title": "build_imageArguments",
+        "type": "object"
+      },
+      "required": [
+        "category"
+      ]
+    },
+    {
+      "description": "Build (or rebuild) every Docker image required by the CTF Toolkit.\n\n    Useful as a one-time pre-warm so the first real tool invocation does not\n    pay the build cost. Each image is built from its Dockerfile under\n    ``docker/<short-name>/Dockerfile``. Existing images are skipped unless\n    they are missing.\n\n    Returns:\n        A per-image status report.",
+      "name": "build_images",
+      "parameters": {
+        "properties": {},
+        "title": "build_imagesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Show a challenge's status, files on disk, and metadata.",
+      "name": "challenge_status",
+      "parameters": {
+        "properties": {
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id"
+        ],
+        "title": "challenge_statusArguments",
+        "type": "object"
+      },
+      "required": [
+        "challenge_id"
+      ]
+    },
+    {
+      "description": "Validate the CTF Toolkit environment at startup.\n    \n    Checks:\n    - Docker connectivity\n    - DB file/writability\n    - Workspace existence and writability\n    - Docker image availability\n    \n    Returns:\n        Environment validation status with any issues found",
+      "name": "check_environment",
+      "parameters": {
+        "properties": {},
+        "title": "check_environmentArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Check whether a target is covered by the current network scope.",
+      "name": "check_target_scope",
+      "parameters": {
+        "properties": {
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "check_target_scopeArguments",
+        "type": "object"
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "description": "Verify the workspace is writable by the container user (uid 1000) and the host.",
+      "name": "check_workspace_permissions",
+      "parameters": {
+        "properties": {},
+        "title": "check_workspace_permissionsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Create a persistent per-challenge workspace (files/, .agent-home/, WRITEUP.md).\n\n    Returns the challenge_id (slug) and container path. Files placed under the\n    challenge's files/ dir are reachable at /workspace/challenges/<slug>/files/ in tools.",
+      "name": "create_challenge",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "create_challengeArguments",
+        "type": "object"
+      },
+      "required": [
+        "name"
+      ]
+    },
+    {
+      "description": "Run stego/forensics tools (exiftool, strings, steghide) on a workspace file (F1).",
+      "name": "decode_stego",
+      "parameters": {
+        "properties": {
+          "passphrase": {
+            "default": "",
+            "title": "Passphrase",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "decode_stegoArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Report disk used by ctftoolkit images and dangling layers.",
+      "name": "disk_usage",
+      "parameters": {
+        "properties": {},
+        "title": "disk_usageArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Download a CTFd challenge (metadata+files+hints+connection) into a workspace.\n\n    Provide the CTFd base URL and the numeric challenge id, plus auth: either the\n    `session` cookie value or an API `token`. Lays files under the per-challenge\n    workspace and writes PROMPT.md. Optional feature (UPGRADE_PLAN \u00a76).",
+      "name": "download_ctfd_challenge",
+      "parameters": {
+        "properties": {
+          "base_url": {
+            "title": "Base Url",
+            "type": "string"
+          },
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "integer"
+          },
+          "session_cookie": {
+            "default": "",
+            "title": "Session Cookie",
+            "type": "string"
+          },
+          "token": {
+            "default": "",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "base_url",
+          "challenge_id"
+        ],
+        "title": "download_ctfd_challengeArguments",
+        "type": "object"
+      },
+      "required": [
+        "base_url",
+        "challenge_id"
+      ]
+    },
+    {
+      "description": "Export a case into a deterministic folder with writeup and manifest.",
+      "name": "export_case",
+      "parameters": {
+        "properties": {
+          "output_dir": {
+            "default": "",
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "title": "export_caseArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector"
+      ]
+    },
+    {
+      "description": "Recover keystrokes/mouse movements from a USB-capture pcap (e.g. Grey Yuumi).\n\n    mode: auto | keyboard | mouse. Returns JSON with keystrokes and/or mouse_path.",
+      "name": "extract_usb_hid_pcap",
+      "parameters": {
+        "properties": {
+          "mode": {
+            "default": "auto",
+            "title": "Mode",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 180,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "extract_usb_hid_pcapArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Drain asynchronous GDB output (e.g. a ^stopped after -exec-continue).",
+      "name": "gdb_read",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 2,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "gdb_readArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "Send a GDB/MI command to a live session (e.g. '-exec-run', '-break-insert *0x401234').",
+      "name": "gdb_send",
+      "parameters": {
+        "properties": {
+          "mi_command": {
+            "title": "Mi Command",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 30,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id",
+          "mi_command"
+        ],
+        "title": "gdb_sendArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id",
+        "mi_command"
+      ]
+    },
+    {
+      "description": "Start an interactive GDB/MI debug session on /workspace/<binary>.\n\n    Returns a session_id. Drive it with gdb_send (MI commands like '-break-insert main',\n    '-exec-run', '-stack-list-frames'), poll async stops with gdb_read, end with gdb_stop.\n    State (breakpoints, the running inferior) persists across gdb_send calls.",
+      "name": "gdb_start",
+      "parameters": {
+        "properties": {
+          "binary": {
+            "title": "Binary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "binary"
+        ],
+        "title": "gdb_startArguments",
+        "type": "object"
+      },
+      "required": [
+        "binary"
+      ]
+    },
+    {
+      "description": "Stop and remove a GDB/MI live-debug session.",
+      "name": "gdb_stop",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "gdb_stopArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "Generate or write a deterministic final case writeup.",
+      "name": "generate_case_writeup",
+      "parameters": {
+        "properties": {
+          "final_flag": {
+            "default": "",
+            "title": "Final Flag",
+            "type": "string"
+          },
+          "output_path": {
+            "default": "",
+            "title": "Output Path",
+            "type": "string"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "title": "generate_case_writeupArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector"
+      ]
+    },
+    {
+      "description": "Return the currently active case, if one is set.",
+      "name": "get_active_case",
+      "parameters": {
+        "properties": {},
+        "title": "get_active_caseArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return the highest-scoring playbook or workflow-chain candidate.",
+      "name": "get_best_playbook",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "failures": {
+            "default": "",
+            "title": "Failures",
+            "type": "string"
+          },
+          "files": {
+            "default": "",
+            "title": "Files",
+            "type": "string"
+          },
+          "findings": {
+            "default": "",
+            "title": "Findings",
+            "type": "string"
+          },
+          "target": {
+            "default": "",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "get_best_playbookArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Check the status of a background build_image job.",
+      "name": "get_build_status",
+      "parameters": {
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "get_build_statusArguments",
+        "type": "object"
+      },
+      "required": [
+        "job_id"
+      ]
+    },
+    {
+      "description": "Return files, notes, findings, evidence logs, playbooks, and writeups for cases.",
+      "name": "get_case_resource_context",
+      "parameters": {
+        "properties": {
+          "selector": {
+            "default": "",
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "title": "get_case_resource_contextArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return Docker image matrix with build/missing/stale state and expected binaries.",
+      "name": "get_docker_image_status",
+      "parameters": {
+        "properties": {
+          "inspect_local": {
+            "default": true,
+            "title": "Inspect Local",
+            "type": "boolean"
+          }
+        },
+        "title": "get_docker_image_statusArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return the best-matching solver playbook (workflow + solve skeleton) for a challenge.",
+      "name": "get_playbook",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "get_playbookArguments",
+        "type": "object"
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "description": "Get recent actions from the audit log.\n    \n    Args:\n        limit: Maximum number of actions to return\n        \n    Returns:\n        Formatted list of recent actions",
+      "name": "get_recent_actions",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_recent_actionsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return the full output of a completed background scan job (F3).",
+      "name": "get_scan_result",
+      "parameters": {
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "get_scan_resultArguments",
+        "type": "object"
+      },
+      "required": [
+        "job_id"
+      ]
+    },
+    {
+      "description": "Return one solver template by id.",
+      "name": "get_solver_template",
+      "parameters": {
+        "properties": {
+          "template_id": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ],
+        "title": "get_solver_templateArguments",
+        "type": "object"
+      },
+      "required": [
+        "template_id"
+      ]
+    },
+    {
+      "description": "Return the current authorized network target scope.",
+      "name": "get_target_scope",
+      "parameters": {
+        "properties": {},
+        "title": "get_target_scopeArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return timeout, truncation, cancellation, and artifact preservation policy.",
+      "name": "get_tool_execution_policy",
+      "parameters": {
+        "properties": {},
+        "title": "get_tool_execution_policyArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return one optional tool pack by id.",
+      "name": "get_tool_pack",
+      "parameters": {
+        "properties": {
+          "pack_id": {
+            "title": "Pack Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id"
+        ],
+        "title": "get_tool_packArguments",
+        "type": "object"
+      },
+      "required": [
+        "pack_id"
+      ]
+    },
+    {
+      "description": "Return one declarative workflow chain by id.",
+      "name": "get_workflow_chain",
+      "parameters": {
+        "properties": {
+          "chain_id": {
+            "title": "Chain Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chain_id"
+        ],
+        "title": "get_workflow_chainArguments",
+        "type": "object"
+      },
+      "required": [
+        "chain_id"
+      ]
+    },
+    {
+      "description": "Decompile a function (by name or hex address) in a warm Ghidra session.",
+      "name": "ghidra_decompile",
+      "parameters": {
+        "properties": {
+          "address": {
+            "default": "",
+            "title": "Address",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_decompileArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "List exported symbols / entry points in a warm Ghidra session.",
+      "name": "ghidra_exports",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_exportsArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "List imported symbols in a warm Ghidra session.",
+      "name": "ghidra_imports",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_importsArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "List all functions (name, entry, size) in a warm Ghidra session.",
+      "name": "ghidra_list_functions",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_list_functionsArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "Start a warm Ghidra session on /workspace/<binary> (EXPERIMENTAL).\n\n    Boots a persistent JVM and analyzes the binary once, then ghidra_decompile /\n    ghidra_list_functions / ghidra_strings / ghidra_xrefs / ghidra_imports /\n    ghidra_exports reuse that warm program; ghidra_stop ends it.\n\n    NOTE: pyghidra's in-process JVM launch (pyghidra.start()) is unstable headless\n    (UPGRADE_PLAN \u00a76a) \u2014 it can hang on first start. This warm path is therefore\n    OPT-IN: set CTFTOOLKIT_GHIDRA_WARM=1 to enable it. The default, always-working\n    path is run_ghidra (Ghidra analyzeHeadless), which has an identical purpose.",
+      "name": "ghidra_start",
+      "parameters": {
+        "properties": {
+          "binary": {
+            "title": "Binary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "binary"
+        ],
+        "title": "ghidra_startArguments",
+        "type": "object"
+      },
+      "required": [
+        "binary"
+      ]
+    },
+    {
+      "description": "Stop a warm Ghidra session and remove its container.",
+      "name": "ghidra_stop",
+      "parameters": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_stopArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "List defined strings in a warm Ghidra session (optionally filtered).",
+      "name": "ghidra_strings",
+      "parameters": {
+        "properties": {
+          "filter": {
+            "default": "",
+            "title": "Filter",
+            "type": "string"
+          },
+          "min_length": {
+            "default": 4,
+            "title": "Min Length",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_stringsArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "List cross-references TO a function in a warm Ghidra session.",
+      "name": "ghidra_xrefs",
+      "parameters": {
+        "properties": {
+          "address": {
+            "default": "",
+            "title": "Address",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ghidra_xrefsArguments",
+        "type": "object"
+      },
+      "required": [
+        "session_id"
+      ]
+    },
+    {
+      "description": "Check the health status of the CTF Toolkit system.\n    \n    Returns:\n        System health status with component states",
+      "name": "health_check",
+      "parameters": {
+        "properties": {},
+        "title": "health_checkArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Copy a host file into a challenge's files/ dir (records hash in DB).",
+      "name": "ingest_challenge_file",
+      "parameters": {
+        "properties": {
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "src_path": {
+            "title": "Src Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "src_path"
+        ],
+        "title": "ingest_challenge_fileArguments",
+        "type": "object"
+      },
+      "required": [
+        "challenge_id",
+        "src_path"
+      ]
+    },
+    {
+      "description": "List persistent non-CTFd/CTFd case workspaces.",
+      "name": "list_cases",
+      "parameters": {
+        "properties": {},
+        "title": "list_casesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "List common failure branches used by scored playbook routing.",
+      "name": "list_playbook_failure_branches",
+      "parameters": {
+        "properties": {},
+        "title": "list_playbook_failure_branchesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "List the codified solver playbooks (Phase 5) and their trigger keywords.",
+      "name": "list_playbooks",
+      "parameters": {
+        "properties": {},
+        "title": "list_playbooksArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "List metadata-only solver templates for reverse, pwn, crypto, and forensics work.",
+      "name": "list_solver_templates",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "list_solver_templatesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "List optional, disabled-by-default tool packs.",
+      "name": "list_tool_packs",
+      "parameters": {
+        "properties": {},
+        "title": "list_tool_packsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "List declarative workflow chains for common CTF paths.",
+      "name": "list_workflow_chains",
+      "parameters": {
+        "properties": {},
+        "title": "list_workflow_chainsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Mark a case solved and optionally record its final flag.",
+      "name": "mark_case_solved",
+      "parameters": {
+        "properties": {
+          "flag": {
+            "default": "",
+            "title": "Flag",
+            "type": "string"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "title": "mark_case_solvedArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector"
+      ]
+    },
+    {
+      "description": "Plan or explicitly run expected-binary probes for Docker images.",
+      "name": "plan_binary_probes",
+      "parameters": {
+        "properties": {
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "run": {
+            "default": false,
+            "title": "Run",
+            "type": "boolean"
+          }
+        },
+        "title": "plan_binary_probesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Return the status of a background scan job (F3).",
+      "name": "poll_scan",
+      "parameters": {
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "poll_scanArguments",
+        "type": "object"
+      },
+      "required": [
+        "job_id"
+      ]
+    },
+    {
+      "description": "Build all core images now (excludes lazy-only Sage). Same as `docker compose build`.",
+      "name": "prebuild_all_images",
+      "parameters": {
+        "properties": {},
+        "title": "prebuild_all_imagesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Two-gate idle-TTL prune of ctftoolkit/* images (never removes in-use images).\n\n    Default is a DRY RUN (lists candidates). Set apply=true to actually remove.\n    ttl_days=0 uses CTFTOOLKIT_IMAGE_TTL_DAYS (default 7). Never force-removes;\n    vetoes any image referenced by a container or a running/durable job.",
+      "name": "prune_images",
+      "parameters": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "title": "Apply",
+            "type": "boolean"
+          },
+          "ttl_days": {
+            "default": 0,
+            "title": "Ttl Days",
+            "type": "integer"
+          }
+        },
+        "title": "prune_imagesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Query services from the database.\n    \n    Args:\n        target_ip: Optional target IP to filter by\n        limit: Maximum number of results\n        \n    Returns:\n        Formatted list of services",
+      "name": "query_services",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "target_ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target Ip"
+          }
+        },
+        "title": "query_servicesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Query stored targets from the database.\n    \n    Args:\n        limit: Maximum number of results to return\n        \n    Returns:\n        Formatted list of targets",
+      "name": "query_targets",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "query_targetsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Record a finding (flag/credential/note) against a challenge + append to its WRITEUP.md.",
+      "name": "record_challenge_finding",
+      "parameters": {
+        "properties": {
+          "challenge_id": {
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "notes": {
+            "default": "",
+            "title": "Notes",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_id",
+          "kind",
+          "value"
+        ],
+        "title": "record_challenge_findingArguments",
+        "type": "object"
+      },
+      "required": [
+        "challenge_id",
+        "kind",
+        "value"
+      ]
+    },
+    {
+      "description": "Record an agent-discovered finding into the CTF database (F7 write API).\n\n    Args:\n        kind: one of \"flag\", \"credential\" (value \"user:pass\"), or \"note\"\n        value: the finding (flag string, \"user:pass\", or note text)\n        notes: optional context for the finding\n        target_ip: optional IP to attach the finding to (created if unknown)\n\n    Returns:\n        Confirmation string with the stored row id",
+      "name": "record_finding",
+      "parameters": {
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "notes": {
+            "default": "",
+            "title": "Notes",
+            "type": "string"
+          },
+          "target_ip": {
+            "default": "",
+            "title": "Target Ip",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value"
+        ],
+        "title": "record_findingArguments",
+        "type": "object"
+      },
+      "required": [
+        "kind",
+        "value"
+      ]
+    },
+    {
+      "description": "Run an angr symbolic-execution Python script in the ctf-pwn container (F1).",
+      "name": "run_angr",
+      "parameters": {
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "run_angrArguments",
+        "type": "object"
+      },
+      "required": [
+        "script"
+      ]
+    },
+    {
+      "description": "Decode an Android APK into workspace-derived resources and smali.",
+      "name": "run_apktool",
+      "parameters": {
+        "properties": {
+          "output_dir": {
+            "default": "",
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_apktoolArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Discover hidden HTTP parameters on a scoped URL with Arjun.",
+      "name": "run_arjun",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "-oJ -",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_arjunArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Run lightweight non-Docker backend smoke checks for MCP mode.",
+      "name": "run_backend_smoke",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          }
+        },
+        "title": "run_backend_smokeArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Static analysis of a local binary/artifact in the workspace (F1).\n\n    Runs file, readelf -h, nm -C, and strings (in the ctf-re container) on the\n    given workspace-relative path and returns the combined output.\n\n    Args:\n        path: workspace-relative path to the file (e.g. \"challenge.bin\")\n\n    Returns:\n        Combined static-analysis output",
+      "name": "run_binary_analysis",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_binary_analysisArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Identify capabilities (ATT&CK/MBC) in a binary with capa.\n\n    Returns a condensed capability summary (grouped by namespace + ATT&CK IDs).\n    Pass format='json' for the raw capa JSON.",
+      "name": "run_capa",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_capaArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Summarize PCAP metadata with capinfos.",
+      "name": "run_capinfos",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "-a -c -d -e -H",
+            "title": "Options",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_capinfosArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run the full autonomous agent pipeline to analyze a CTF challenge.\n\n    Pipeline: AutoPrompter \u2192 Planner \u2192 Executor (runs all tasks) \u2192 structured response.\n\n    Args:\n        challenge_description: Description of the CTF challenge\n\n    Returns:\n        Structured analysis with real tool findings across all six sections",
+      "name": "run_challenge_analysis",
+      "parameters": {
+        "properties": {
+          "challenge_description": {
+            "title": "Challenge Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge_description"
+        ],
+        "title": "run_challenge_analysisArguments",
+        "type": "object"
+      },
+      "required": [
+        "challenge_description"
+      ]
+    },
+    {
+      "description": "Run Feroxbuster web directory brute-forcer.\n    \n    Args:\n        url: Target URL\n        wordlist: Path to wordlist file\n        \n    Returns:\n        Formatted directory discovery results",
+      "name": "run_feroxbuster",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "wordlist": {
+            "default": "/usr/share/wordlists/dirb/common.txt",
+            "title": "Wordlist",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_feroxbusterArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Run ffuf web fuzzer. URL must contain FUZZ (e.g. http://host/FUZZ).\n\n    Returns status-grouped hits. Pass format='json' for raw ffuf JSON.",
+      "name": "run_ffuf",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "options": {
+            "default": "",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "wordlist": {
+            "default": "/usr/share/wordlists/dirb/common.txt",
+            "title": "Wordlist",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_ffufArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Extract obfuscated/stack/decoded strings with FLOSS.\n\n    Returns strings grouped by type (decoded/stack/tight/static). Pass format='json'\n    for the raw FLOSS JSON.",
+      "name": "run_floss",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_flossArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run batch GDB commands against a workspace binary in the ctf-pwn container (F1).",
+      "name": "run_gdb_script",
+      "parameters": {
+        "properties": {
+          "binary_path": {
+            "title": "Binary Path",
+            "type": "string"
+          },
+          "commands": {
+            "title": "Commands",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "binary_path",
+          "commands"
+        ],
+        "title": "run_gdb_scriptArguments",
+        "type": "object"
+      },
+      "required": [
+        "binary_path",
+        "commands"
+      ]
+    },
+    {
+      "description": "Decompile a binary with Ghidra (headless) and return decompiled functions.\n\n    Runs analyzeHeadless + a bundled dump script in the ctf-re image (lazy-built;\n    the Ghidra layer is large). For big binaries increase timeout. Tool signature is\n    stable so a future warm-JVM PyGhidra backend can replace this internally (\u00a76a).",
+      "name": "run_ghidra",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 600,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_ghidraArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Download an exposed .git directory from a scoped CTF URL.",
+      "name": "run_git_dumper",
+      "parameters": {
+        "properties": {
+          "output_dir": {
+            "default": "",
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_git_dumperArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Scan a workspace source tree or extracted repo for secret leaks with Gitleaks.",
+      "name": "run_gitleaks",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "--no-git --redact",
+            "title": "Options",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_gitleaksArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run scoped GraphQL endpoint checks with GraphQL Cop.",
+      "name": "run_graphql_cop",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "--json",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_graphql_copArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Run theHarvester email and subdomain enumeration against a domain.\n\n    Args:\n        domain: Target domain to enumerate\n\n    Returns:\n        Formatted enumeration results",
+      "name": "run_harvester",
+      "parameters": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "run_harvesterArguments",
+        "type": "object"
+      },
+      "required": [
+        "domain"
+      ]
+    },
+    {
+      "description": "Decompile a .NET assembly into a workspace-derived C# project.",
+      "name": "run_ilspycmd",
+      "parameters": {
+        "properties": {
+          "output_dir": {
+            "default": "",
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_ilspycmdArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Decompile an APK/DEX/JAR into Java source using JADX.",
+      "name": "run_jadx",
+      "parameters": {
+        "properties": {
+          "output_dir": {
+            "default": "",
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_jadxArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Analyze/attack a JWT with jwt_tool. `options` e.g. '-T' (tamper) or '-C -d wl.txt' (crack).",
+      "name": "run_jwt_tool",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "run_jwt_toolArguments",
+        "type": "object"
+      },
+      "required": [
+        "token"
+      ]
+    },
+    {
+      "description": "Crawl a scoped web target with Katana for endpoint discovery.",
+      "name": "run_katana",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "-silent -json",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_katanaArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Identify a libc from leaked symbol offsets via the libc.rip API.\n\n    `symbols` is space- or comma-separated `name=hexoffset` pairs\n    (e.g. \"puts=0x...,system=0x...\"). Runs inside ctf-pwn (network kept).",
+      "name": "run_libc_lookup",
+      "parameters": {
+        "properties": {
+          "symbols": {
+            "title": "Symbols",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 60,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "title": "run_libc_lookupArguments",
+        "type": "object"
+      },
+      "required": [
+        "symbols"
+      ]
+    },
+    {
+      "description": "Extract endpoints from JavaScript by URL or workspace file using LinkFinder.",
+      "name": "run_linkfinder",
+      "parameters": {
+        "properties": {
+          "input_path_or_url": {
+            "title": "Input Path Or Url",
+            "type": "string"
+          },
+          "options": {
+            "default": "-o cli",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 180,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "input_path_or_url"
+        ],
+        "title": "run_linkfinderArguments",
+        "type": "object"
+      },
+      "required": [
+        "input_path_or_url"
+      ]
+    },
+    {
+      "description": "Run a Python lattice-reduction script (fpylll available) in ctf-crypto (F1).\n\n    Use for LLL/BKZ/CVP problems. `import fpylll` is available; flatter is installed\n    as a system binary if you shell out. For SMT use run_z3; for algebra use run_sage.",
+      "name": "run_lll",
+      "parameters": {
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 180,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "run_lllArguments",
+        "type": "object"
+      },
+      "required": [
+        "script"
+      ]
+    },
+    {
+      "description": "Run Nmap network scanner against a target.\n    \n    Args:\n        target: Target IP address or hostname\n        flags: Nmap flags (default: -sV -sC for version detection and scripts)\n        \n    Returns:\n        Formatted scan results summary",
+      "name": "run_nmap",
+      "parameters": {
+        "properties": {
+          "flags": {
+            "default": "-sV -sC",
+            "title": "Flags",
+            "type": "string"
+          },
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "run_nmapArguments",
+        "type": "object"
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "description": "Scan a URL with nuclei templates.\n\n    Returns severity-grouped findings. Pass format='json' for raw nuclei JSONL.",
+      "name": "run_nuclei",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "options": {
+            "default": "-silent",
+            "title": "Options",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 600,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_nucleiArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Find one-gadget RCE offsets in a libc with one_gadget.",
+      "name": "run_one_gadget",
+      "parameters": {
+        "properties": {
+          "libc_path": {
+            "title": "Libc Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "libc_path"
+        ],
+        "title": "run_one_gadgetArguments",
+        "type": "object"
+      },
+      "required": [
+        "libc_path"
+      ]
+    },
+    {
+      "description": "Inspect or patch an ELF's interpreter/rpath with patchelf (operates in /workspace).",
+      "name": "run_patchelf",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "set_interpreter": {
+            "default": "",
+            "title": "Set Interpreter",
+            "type": "string"
+          },
+          "set_rpath": {
+            "default": "",
+            "title": "Set Rpath",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 60,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_patchelfArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run a pwntools (python) exploit script in the ctf-pwn container (F1).",
+      "name": "run_pwntools",
+      "parameters": {
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "run_pwntoolsArguments",
+        "type": "object"
+      },
+      "required": [
+        "script"
+      ]
+    },
+    {
+      "description": "Extract a PyInstaller executable bundle inside the mobile/managed-code image.",
+      "name": "run_pyinstxtractor",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_pyinstxtractorArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Analyze a binary with rizin (batch mode). `commands` is a ';'-separated rizin script.",
+      "name": "run_rizin",
+      "parameters": {
+        "properties": {
+          "commands": {
+            "default": "aaa; afl; iI",
+            "title": "Commands",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 180,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_rizinArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Find ROP gadgets in a binary with ROPgadget.",
+      "name": "run_ropgadget",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "",
+            "title": "Options",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 180,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_ropgadgetArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run RsaCtfTool with the given argument string (e.g. '--publickey /workspace/key.pem --uncipher 0x..').",
+      "name": "run_rsactftool",
+      "parameters": {
+        "properties": {
+          "args": {
+            "title": "Args",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "args"
+        ],
+        "title": "run_rsactftoolArguments",
+        "type": "object"
+      },
+      "required": [
+        "args"
+      ]
+    },
+    {
+      "description": "Run a SageMath script in the sandboxed ctf-sage container (F1).\n\n    The ctf-sage image (docker/ctf-sage/Dockerfile, ~2.5GB) is lazy-built on first\n    use and prunable when idle. For pure SMT/constraint problems, run_z3 is lighter.",
+      "name": "run_sage",
+      "parameters": {
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "run_sageArguments",
+        "type": "object"
+      },
+      "required": [
+        "script"
+      ]
+    },
+    {
+      "description": "Run bounded OpenAPI contract checks with Schemathesis.",
+      "name": "run_schemathesis",
+      "parameters": {
+        "properties": {
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "options": {
+            "default": "",
+            "title": "Options",
+            "type": "string"
+          },
+          "schema": {
+            "title": "Schema",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 600,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema"
+        ],
+        "title": "run_schemathesisArguments",
+        "type": "object"
+      },
+      "required": [
+        "schema"
+      ]
+    },
+    {
+      "description": "Search for exploits using SearchSploit.\n    \n    Args:\n        query: Search query (e.g., service name, CVE, version)\n        \n    Returns:\n        Formatted exploit search results",
+      "name": "run_searchsploit",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "run_searchsploitArguments",
+        "type": "object"
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "description": "Dump the seccomp BPF filter of a binary with seccomp-tools.",
+      "name": "run_seccomp_tools",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_seccomp_toolsArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Query Shodan for information about IP addresses, services, and vulnerabilities.\n    \n    Requires SHODAN_API_KEY environment variable to be set.\n    \n    Args:\n        query: Search query (can be IP address or search terms)\n        limit: Maximum number of results (default: 10, max: 100)\n        \n    Returns:\n        Formatted Shodan results",
+      "name": "run_shodan",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "run_shodanArguments",
+        "type": "object"
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "description": "Generate a spectrogram PNG from an audio file with sox (for SSTV/audio stego).",
+      "name": "run_sox_spectrogram",
+      "parameters": {
+        "properties": {
+          "out_name": {
+            "default": "spectrogram.png",
+            "title": "Out Name",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_sox_spectrogramArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run SpiderFoot OSINT scan against a target.\n\n    Args:\n        target: Target IP, domain, or username\n\n    Returns:\n        Formatted OSINT scan results",
+      "name": "run_spiderfoot",
+      "parameters": {
+        "properties": {
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "run_spiderfootArguments",
+        "type": "object"
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "description": "Run SQLMap for SQL injection testing.\n    \n    Args:\n        url: Target URL with parameter\n        options: SQLMap options (default: --batch --dbs)\n        \n    Returns:\n        Formatted SQL injection results",
+      "name": "run_sqlmap",
+      "parameters": {
+        "properties": {
+          "format": {
+            "default": "text",
+            "title": "Format",
+            "type": "string"
+          },
+          "options": {
+            "default": "--batch --dbs",
+            "title": "Options",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "run_sqlmapArguments",
+        "type": "object"
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "description": "Bruteforce a steghide passphrase with stegseek using the given wordlist.",
+      "name": "run_stegseek",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 300,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "wordlist": {
+            "default": "/usr/share/wordlists/rockyou.txt",
+            "title": "Wordlist",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_stegseekArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run a Volatility 3 plugin against a memory image in the workspace.",
+      "name": "run_volatility",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "plugin": {
+            "default": "windows.info",
+            "title": "Plugin",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 600,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_volatilityArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Disassemble a WebAssembly .wasm to readable .wat text.",
+      "name": "run_wasm2wat",
+      "parameters": {
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_wasm2watArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Run a Z3 (python z3 module) solver script in the sandboxed ctf-crypto container (F1).",
+      "name": "run_z3",
+      "parameters": {
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "run_z3Arguments",
+        "type": "object"
+      },
+      "required": [
+        "script"
+      ]
+    },
+    {
+      "description": "Run zsteg LSB steganalysis on a PNG/BMP (default -a = try all).",
+      "name": "run_zsteg",
+      "parameters": {
+        "properties": {
+          "options": {
+            "default": "-a",
+            "title": "Options",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 120,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "run_zstegArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "description": "Rank playbooks/workflow chains with prerequisites, artifacts, failures, and next actions.",
+      "name": "score_playbooks",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "failures": {
+            "default": "",
+            "title": "Failures",
+            "type": "string"
+          },
+          "files": {
+            "default": "",
+            "title": "Files",
+            "type": "string"
+          },
+          "findings": {
+            "default": "",
+            "title": "Findings",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "target": {
+            "default": "",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "score_playbooksArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Rank solver templates from challenge description, category, files, and findings.",
+      "name": "select_solver_templates",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "files": {
+            "default": "",
+            "title": "Files",
+            "type": "string"
+          },
+          "findings": {
+            "default": "",
+            "title": "Findings",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "select_solver_templatesArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Select ranked declarative workflow chains for a challenge state.",
+      "name": "select_workflow_chains",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "files": {
+            "default": "",
+            "title": "Files",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "target": {
+            "default": "",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "select_workflow_chainsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Set the active case by id, slug, name, category, or substring.",
+      "name": "set_active_case",
+      "parameters": {
+        "properties": {
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "title": "set_active_caseArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector"
+      ]
+    },
+    {
+      "description": "Set authorized network targets for non-CTFd backend tools.\n\n    Pass targets as comma-separated or newline-separated hosts, URLs, IPs, or CIDRs.\n    Network-capable tools refuse targets not covered by this scope.",
+      "name": "set_target_scope",
+      "parameters": {
+        "properties": {
+          "notes": {
+            "default": "",
+            "title": "Notes",
+            "type": "string"
+          },
+          "targets": {
+            "title": "Targets",
+            "type": "string"
+          }
+        },
+        "required": [
+          "targets"
+        ],
+        "title": "set_target_scopeArguments",
+        "type": "object"
+      },
+      "required": [
+        "targets"
+      ]
+    },
+    {
+      "description": "Return a structured ToolResult without invoking Docker; optionally record evidence.",
+      "name": "simulate_structured_tool_result",
+      "parameters": {
+        "properties": {
+          "args": {
+            "default": "",
+            "title": "Args",
+            "type": "string"
+          },
+          "challenge_id": {
+            "default": "",
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "record_evidence": {
+            "default": false,
+            "title": "Record Evidence",
+            "type": "boolean"
+          },
+          "stdout": {
+            "default": "simulated structured result",
+            "title": "Stdout",
+            "type": "string"
+          },
+          "target": {
+            "default": "",
+            "title": "Target",
+            "type": "string"
+          },
+          "tool": {
+            "default": "file",
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "title": "simulate_structured_tool_resultArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Start a tool scan in the background and return a job_id immediately (F3).\n\n    Survives the caller's session: poll with poll_scan(job_id) and fetch the\n    final output with get_scan_result(job_id). Use for long scans that would\n    otherwise exceed a single request's time budget.\n\n    Args:\n        tool: tool name (e.g. nmap, feroxbuster, sqlmap)\n        args: space-separated arguments\n        timeout: per-tool timeout in seconds\n        durable: if True, run in a DETACHED container that survives an IDE/server\n                 close (Phase 2 tiered durability). Re-attached on restart. Subject\n                 to CTFTOOLKIT_MAX_DURABLE_JOBS and a 24h hard cap.\n\n    Returns:\n        A job_id string.",
+      "name": "start_scan",
+      "parameters": {
+        "properties": {
+          "args": {
+            "default": "",
+            "title": "Args",
+            "type": "string"
+          },
+          "durable": {
+            "default": false,
+            "title": "Durable",
+            "type": "boolean"
+          },
+          "timeout": {
+            "default": 600,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "title": "start_scanArguments",
+        "type": "object"
+      },
+      "required": [
+        "tool"
+      ]
+    },
+    {
+      "description": "Recommend ranked next MCP tools for a CTF challenge state.",
+      "name": "suggest_next_tools",
+      "parameters": {
+        "properties": {
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "files": {
+            "default": "",
+            "title": "Files",
+            "type": "string"
+          },
+          "findings": {
+            "default": "",
+            "title": "Findings",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "target": {
+            "default": "",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "suggest_next_toolsArguments",
+        "type": "object"
+      },
+      "required": []
+    },
+    {
+      "description": "Summarize reusable agent memory for a case.",
+      "name": "summarize_case_memory",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "selector": {
+            "title": "Selector",
+            "type": "string"
+          }
+        },
+        "required": [
+          "selector"
+        ],
+        "title": "summarize_case_memoryArguments",
+        "type": "object"
+      },
+      "required": [
+        "selector"
+      ]
+    },
+    {
+      "description": "Safely hash and summarize an artifact, then recommend next tools.",
+      "name": "triage_artifact",
+      "parameters": {
+        "properties": {
+          "challenge_id": {
+            "default": "",
+            "title": "Challenge Id",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "triage_artifactArguments",
+        "type": "object"
+      },
+      "required": [
+        "path"
+      ]
+    }
+  ]
+}
