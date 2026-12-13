@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import os
+import sys
 
 
 DEFAULT_OUTPUT_DIR = "challenges"
@@ -42,6 +43,26 @@ class WorkdirError(Exception):
     """Raised when no valid working directory can be resolved."""
 
 
+_LEGACY_WARNED = False
+
+
+def workspace_env(name: str = "CTF_WORKDIR") -> tuple[str | None, str]:
+    """Return (value, source_name) for one workspace env var."""
+    value = os.environ.get(name, "").strip()
+    return (value or None), name
+
+
+def _warn_legacy_workspace() -> None:
+    global _LEGACY_WARNED
+    if _LEGACY_WARNED:
+        return
+    _LEGACY_WARNED = True
+    print(
+        "DEPRECATION: CTFTOOLKIT_WORKSPACE is deprecated; use CTF_WORKDIR instead.",
+        file=sys.stderr,
+    )
+
+
 def resolve_workdir(cli_flag: str | None = None) -> Path:
     """Resolve the working directory using a 5-level priority chain.
 
@@ -49,7 +70,7 @@ def resolve_workdir(cli_flag: str | None = None) -> Path:
     1. *cli_flag* argument (if not None and non-empty)
     2. ``CTF_WORKDIR`` environment variable
     3. ``~/.ctfsolver/config.json`` key ``"workdir"`` (via ctfsolver_config)
-    4. ``CTFTOOLKIT_WORKSPACE`` environment variable (backwards compat)
+    4. ``CTFTOOLKIT_WORKSPACE`` environment variable (deprecated alias; warns once)
     5. Raise :class:`WorkdirError`
 
     Always returns an absolute :class:`~pathlib.Path` (`.resolve()` applied).
@@ -64,7 +85,7 @@ def resolve_workdir(cli_flag: str | None = None) -> Path:
 
     # 2. CTF_WORKDIR env var
     if raw is None:
-        _val = os.environ.get("CTF_WORKDIR", "")
+        _val, _ = workspace_env("CTF_WORKDIR")
         if _val:
             raw = _val
 
@@ -85,8 +106,9 @@ def resolve_workdir(cli_flag: str | None = None) -> Path:
 
     # 4. CTFTOOLKIT_WORKSPACE env var (backwards compat)
     if raw is None:
-        _val = os.environ.get("CTFTOOLKIT_WORKSPACE", "")
+        _val, _ = workspace_env("CTFTOOLKIT_WORKSPACE")
         if _val:
+            _warn_legacy_workspace()
             raw = _val
 
     # 5. Nothing found — raise

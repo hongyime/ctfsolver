@@ -59,7 +59,8 @@ Orchestrator vs workspace separation:
 1. CLI flag `--workdir <path>` passed to `start_full.bat` / `start_backend.bat`
 2. Env var `CTF_WORKDIR` (set in `.env` or shell)
 3. Dashboard sidebar input (persisted to `~/.ctfsolver/config.json` under key `workdir`)
-4. Env var `CTFTOOLKIT_WORKSPACE` (existing, kept for backwards compatibility)
+4. Env var `CTFTOOLKIT_WORKSPACE` (deprecated legacy alias; still resolves during
+   the deprecation window and emits one warning per process — use `CTF_WORKDIR`)
 5. **Error** — user must supply a path; no silent fallback to repo directory
 
   The resolved path is stored as an absolute path. SMB paths (`\\server\share\...`)

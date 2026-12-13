@@ -7,9 +7,13 @@ Never stores passwords, tokens, or secrets.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
-CONFIG_PATH = Path.home() / ".ctfsolver" / "config.json"
+# Test seam: production default is unchanged when CTFSOLVER_CONFIG is unset.
+CONFIG_PATH = Path(
+    os.environ.get("CTFSOLVER_CONFIG") or (Path.home() / ".ctfsolver" / "config.json")
+)
 
 _ALLOWED_KEYS = frozenset({"workdir", "platform", "platform_url", "platform_username"})
 

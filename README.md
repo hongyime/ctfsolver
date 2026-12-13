@@ -275,7 +275,8 @@ Use non-CTFd mode when a challenge is not on CTFd. In this mode, your AI IDE/CLI
 
 Important: MCP uses stdio. Usually you do **not** start `start_backend.bat` yourself. Add the server config to your MCP client, then the client launches the backend process and talks to it over stdin/stdout.
 
-Windows config (use `CTF_WORKDIR` instead of the old `CTFTOOLKIT_WORKSPACE`):
+Windows config (`CTF_WORKDIR` is canonical; the old `CTFTOOLKIT_WORKSPACE` is a
+deprecated alias that still resolves during the deprecation window but warns once):
 
 ```json
 {
