@@ -1,0 +1,9 @@
+[INFO] back-end DBMS: MySQL 8.0
+[*] testdb [3 users]
+Parameter 'id' is vulnerable. Do you want to keep testing the others?
+Type: boolean-based blind
+available databases [2]:
+[*] information_schema
+[*] testdb
+admin:5d41402abc4b2a76b9719d911017c592
+root:$2y$10$abcdefghijklmnopqrstuv

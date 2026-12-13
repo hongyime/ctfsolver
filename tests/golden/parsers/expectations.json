@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "provenance": "Hand-written synthetic fixtures in real tool output shapes; no live tools, network, or real target data. See README.md.",
+  "tools": {
+    "capa": {
+      "parse": "parse_capa_json",
+      "summary": "generate_summary",
+      "db": null,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "capa/minimal.json",
+          "kind": "valid",
+          "expected": {"capabilities": [], "meta": {}},
+          "summary_contains": ["capa: no capabilities identified."]
+        },
+        {
+          "name": "rich",
+          "fixture": "capa/rich.json",
+          "kind": "valid",
+          "expected": {
+            "capabilities": [
+              {"rule": "Detect suspicious string", "namespace": "communication", "attack": ["Command and Control::T1071"], "mbc": ["C0010::B0001"]},
+              {"rule": "Inject into process", "namespace": "defense-evasion", "attack": ["T1055"], "mbc": []}
+            ],
+            "meta": {"timestamp": "2026-01-01T00:00:00Z", "version": "7.0.0"}
+          },
+          "summary_contains": ["2 capabilities identified", "[communication]", "[defense-evasion]", "ATT&CK:"]
+        },
+        {
+          "name": "malformed",
+          "fixture": "capa/malformed.txt",
+          "kind": "malformed",
+          "expected": {"capabilities": [], "meta": {}, "error": "no/invalid JSON in capa output: no JSON object found"},
+          "summary_contains": ["capa: no/invalid JSON in capa output: no JSON object found"]
+        }
+      ]
+    },
+    "ferox": {
+      "parse": "parse_feroxbuster_jsonl",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "ferox/minimal.jsonl",
+          "kind": "valid",
+          "expected": {"directories": [{"url": "http://target/", "status": 200, "wordlist": "", "redirect": ""}], "dropped_lines": 0},
+          "summary_contains": ["Feroxbuster Results (1 found)", "[200] http://target/"],
+          "db_actions": [{"type": "web_directory", "target_id": 42, "data": {"path": "http://target/", "status_code": 200}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "ferox/rich.jsonl",
+          "kind": "valid",
+          "expected": {
+            "directories": [
+              {"url": "http://target/admin", "status": 200, "wordlist": "common.txt", "redirect": ""},
+              {"url": "http://target/backup", "status": 301, "wordlist": "", "redirect": "http://target/backup/"},
+              {"url": "http://target/secret", "status": 403, "wordlist": "", "redirect": ""}
+            ],
+            "dropped_lines": 1
+          },
+          "summary_contains": ["Feroxbuster Results (3 found)", "[301] http://target/backup"],
+          "db_actions": [
+            {"type": "web_directory", "target_id": 42, "data": {"path": "http://target/admin", "status_code": 200}},
+            {"type": "web_directory", "target_id": 42, "data": {"path": "http://target/backup", "status_code": 301}},
+            {"type": "web_directory", "target_id": 42, "data": {"path": "http://target/secret", "status_code": 403}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "ferox/malformed.txt",
+          "kind": "malformed",
+          "expected": {"directories": [], "dropped_lines": 1},
+          "summary_contains": ["No directories found."],
+          "db_actions": []
+        }
+      ]
+    },
+    "ffuf": {
+      "parse": "parse_ffuf_json",
+      "summary": "generate_summary",
+      "db": null,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "ffuf/minimal.json",
+          "kind": "valid",
+          "expected": {"hits": [{"url": "http://target/", "status": 200, "length": 123, "words": 5, "redirect": ""}], "total": 1},
+          "summary_contains": ["ffuf: 1 hits", "[200] (1)", "http://target/ (len=123)"]
+        },
+        {
+          "name": "rich",
+          "fixture": "ffuf/rich.jsonl",
+          "kind": "valid",
+          "expected": {
+            "hits": [
+              {"url": "http://target/admin", "status": 200, "length": 100, "words": 10, "redirect": "http://target/admin/"},
+              {"url": "http://target/test", "status": 404, "length": 0, "words": 0, "redirect": ""}
+            ],
+            "total": 2
+          },
+          "summary_contains": ["ffuf: 2 hits", "[200] (1)", "-> http://target/admin/"]
+        },
+        {
+          "name": "malformed",
+          "fixture": "ffuf/malformed.txt",
+          "kind": "malformed",
+          "expected": {"hits": [], "error": "no/invalid JSON in ffuf output"},
+          "summary_contains": ["ffuf: no/invalid JSON in ffuf output"]
+        }
+      ]
+    },
+    "floss": {
+      "parse": "parse_floss_json",
+      "summary": "generate_summary",
+      "db": null,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "floss/minimal.json",
+          "kind": "valid",
+          "expected": {"groups": {"static_strings": ["hello"]}},
+          "summary_contains": ["floss extracted strings:", "[static_strings] (1)", "hello"]
+        },
+        {
+          "name": "rich",
+          "fixture": "floss/rich.json",
+          "kind": "valid",
+          "expected": {
+            "groups": {
+              "decoded_strings": ["decoded-one", "decoded-two"],
+              "stack_strings": ["stack-one"],
+              "tight_strings": ["tight-one"],
+              "static_strings": ["plain-one", "plain-two"]
+            }
+          },
+          "summary_contains": ["[decoded_strings] (2)", "[static_strings] (2)"]
+        },
+        {
+          "name": "malformed",
+          "fixture": "floss/malformed.txt",
+          "kind": "malformed",
+          "expected": {"groups": {}, "error": "no/invalid JSON in floss output: no JSON object found"},
+          "summary_contains": ["floss: no/invalid JSON in floss output: no JSON object found"]
+        }
+      ]
+    },
+    "generic": {
+      "parse": "parse_generic_output",
+      "summary": "generate_summary",
+      "db": null,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "generic/minimal.txt",
+          "kind": "valid",
+          "expected": {"tool": "unknown", "raw_output": "Connected to 10.0.0.1\n", "extracted": {"ip_address": ["10.0.0.1"]}},
+          "summary_contains": ["Extracted Information:", "IP_ADDRESS:", "10.0.0.1"]
+        },
+        {
+          "name": "rich",
+          "fixture": "generic/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "tool": "unknown",
+            "raw_output": "Visit https://example.com/path for details. Contact admin@example.com. Flag: flag{test_flag}. Hash: d41d8cd98f00b204e9800998ecf8427e. Service on port 8080. Host 192.168.1.10.\n",
+            "extracted": {
+              "ip_address": ["192.168.1.10"],
+              "url": ["https://example.com/path"],
+              "email": ["admin@example.com"],
+              "flag": ["flag{test_flag}"],
+              "hash": ["d41d8cd98f00b204e9800998ecf8427e"],
+              "port": ["8080"]
+            }
+          },
+          "summary_contains": ["Extracted Information:", "FLAG:", "flag{test_flag}"]
+        },
+        {
+          "name": "malformed",
+          "fixture": "generic/malformed.txt",
+          "kind": "malformed",
+          "expected": {"tool": "unknown", "raw_output": "\n", "extracted": {}},
+          "summary_contains": ["No structured data extracted."]
+        }
+      ]
+    },
+    "hashcat": {
+      "parse": "parse_hashcat_output",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "hashcat/minimal.txt",
+          "kind": "valid",
+          "expected": {
+            "hash_mode": null, "hash_type": null, "total_hashes": 0, "cracked": 0,
+            "progress": 0.0, "speed": null,
+            "cracked_passwords": [{"hash": "5d41402abc4b2a76b9719d911017c592", "plaintext": "hello"}],
+            "status": "unknown"
+          },
+          "summary_contains": ["Hashcat Results:", "Cracked Passwords (1)", "hello"],
+          "db_actions": [{"type": "credential", "target_id": 42, "data": {"password_hash": "5d41402abc4b2a76b9719d911017c592", "cleartext": "hello"}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "hashcat/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "hash_mode": 0, "hash_type": "MD5", "total_hashes": 5, "cracked": 2,
+            "progress": 50.0, "speed": "1234.5 kH/s", "status": "Running",
+            "cracked_passwords": [
+              {"hash": "5d41402abc4b2a76b9719d911017c592", "plaintext": "hello"},
+              {"hash": "$2y$10$abcdefghijklmnopqrstuv", "plaintext": "world"}
+            ]
+          },
+          "summary_contains": ["Hash Type: MD5", "Progress: 50.0%", "Cracked Passwords (2)"],
+          "db_actions": [
+            {"type": "credential", "target_id": 42, "data": {"password_hash": "5d41402abc4b2a76b9719d911017c592", "cleartext": "hello"}},
+            {"type": "credential", "target_id": 42, "data": {"password_hash": "$2y$10$abcdefghijklmnopqrstuv", "cleartext": "world"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "hashcat/malformed.txt",
+          "kind": "malformed",
+          "expected": {
+            "hash_mode": null, "hash_type": null, "total_hashes": 0, "cracked": 0,
+            "progress": 0.0, "speed": null, "cracked_passwords": [], "status": "unknown"
+          },
+          "summary_contains": ["Hashcat Results:", "Cracked: 0"],
+          "db_actions": []
+        }
+      ]
+    },
+    "hydra": {
+      "parse": "parse_hydra_output",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "hydra/minimal.txt",
+          "kind": "valid",
+          "expected": {"target": "10.0.0.1", "service": "ssh", "credentials": [{"username": "root", "password": "toor"}], "attempts": 0, "success": true},
+          "summary_contains": ["Hydra Brute-Force Results:", "Target: 10.0.0.1", "Credentials Found (1)"],
+          "db_actions": [{"type": "credential", "target_id": 42, "data": {"username": "root", "cleartext": "toor"}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "hydra/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "target": "10.0.0.5", "service": "ssh",
+            "credentials": [
+              {"username": "admin", "password": "password123"},
+              {"username": "root", "password": "toor"}
+            ],
+            "attempts": 5, "success": true
+          },
+          "summary_contains": ["Attempts: 5", "Credentials Found (2)"],
+          "db_actions": [
+            {"type": "credential", "target_id": 42, "data": {"username": "admin", "cleartext": "password123"}},
+            {"type": "credential", "target_id": 42, "data": {"username": "root", "cleartext": "toor"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "hydra/malformed.txt",
+          "kind": "malformed",
+          "expected": {"target": null, "service": null, "credentials": [], "attempts": 0, "success": false},
+          "summary_contains": ["Hydra Brute-Force Results:", "Success: No"],
+          "db_actions": []
+        }
+      ]
+    },
+    "masscan": {
+      "parse": "parse_masscan_xml",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "masscan/minimal.xml",
+          "kind": "valid",
+          "expected": {"hosts": [{"ip_address": "10.0.0.1", "ports": [{"port": 80, "protocol": "tcp"}]}]},
+          "summary_contains": ["Masscan Results:", "Host: 10.0.0.1", "80/tcp"],
+          "db_actions": [{"type": "service", "target_id": 42, "data": {"port": 80, "protocol": "tcp"}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "masscan/rich.xml",
+          "kind": "valid",
+          "expected": {
+            "hosts": [
+              {"ip_address": "10.0.0.1", "ports": [{"port": 22, "protocol": "tcp"}, {"port": 80, "protocol": "tcp"}]},
+              {"ip_address": "10.0.0.2", "ports": [{"port": 53, "protocol": "udp"}]}
+            ]
+          },
+          "summary_contains": ["Masscan Results:", "Host: 10.0.0.2", "53/udp"],
+          "db_actions": [
+            {"type": "service", "target_id": 42, "data": {"port": 22, "protocol": "tcp"}},
+            {"type": "service", "target_id": 42, "data": {"port": 80, "protocol": "tcp"}},
+            {"type": "service", "target_id": 42, "data": {"port": 53, "protocol": "udp"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "masscan/malformed.xml",
+          "kind": "malformed",
+          "expected": {"hosts": [], "error": "<nonempty-str>"},
+          "summary_contains": ["No hosts found."],
+          "db_actions": []
+        }
+      ]
+    },
+    "nikto": {
+      "parse": "parse_nikto_output",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "nikto/minimal.json",
+          "kind": "valid",
+          "expected": {
+            "target": "10.0.0.1", "port": 80,
+            "vulnerabilities": [{"id": "OSVDB-1", "method": "GET", "url": "/", "message": "Test finding"}],
+            "server_info": {}, "errors": []
+          },
+          "summary_contains": ["Nikto Scan Results:", "Target: 10.0.0.1", "Vulnerabilities Found: 1"],
+          "db_actions": [{"type": "vulnerability", "target_id": 42, "data": {"description": "Test finding", "url": "/"}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "nikto/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "target": "10.0.0.5", "port": 80,
+            "vulnerabilities": [
+              {"message": "/admin: Admin panel exposed"},
+              {"message": "/backup.sql: Backup file accessible"}
+            ],
+            "server_info": {"server": "Apache/2.4.49"},
+            "errors": ["unable to connect to 10.0.0.6"]
+          },
+          "summary_contains": ["Server: Apache/2.4.49", "Vulnerabilities Found: 2"],
+          "db_actions": [
+            {"type": "vulnerability", "target_id": 42, "data": {"description": "/admin: Admin panel exposed", "url": null}},
+            {"type": "vulnerability", "target_id": 42, "data": {"description": "/backup.sql: Backup file accessible", "url": null}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "nikto/malformed.txt",
+          "kind": "malformed",
+          "expected": {"target": null, "port": null, "vulnerabilities": [], "server_info": {}, "errors": []},
+          "summary_contains": ["Nikto Scan Results:", "Vulnerabilities Found: 0"],
+          "db_actions": []
+        }
+      ]
+    },
+    "nmap": {
+      "parse": "parse_nmap_xml",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "db_target_id": false,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "nmap/minimal.xml",
+          "kind": "valid",
+          "expected": {
+            "hosts": [{"ip_address": "10.0.0.1", "hostname": null, "os_type": null,
+                       "services": [{"port": 80, "protocol": "tcp", "service_name": "http", "banner": null}]}]
+          },
+          "summary_contains": ["Nmap Scan Results:", "Host: 10.0.0.1", "80/tcp: http"],
+          "db_actions": [
+            {"type": "target", "data": {"ip_address": "10.0.0.1", "hostname": null, "os_type": null}},
+            {"type": "service", "ip_address": "10.0.0.1", "data": {"port": 80, "protocol": "tcp", "service_name": "http", "banner": null}}
+          ]
+        },
+        {
+          "name": "rich",
+          "fixture": "nmap/rich.xml",
+          "kind": "valid",
+          "expected": {
+            "hosts": [{
+              "ip_address": "10.0.0.5", "hostname": "target.local", "os_type": "Linux 5.x",
+              "services": [
+                {"port": 22, "protocol": "tcp", "service_name": "ssh", "banner": "OpenSSH 8.9 (Ubuntu Linux)"},
+                {"port": 80, "protocol": "tcp", "service_name": "http", "banner": "Apache httpd 2.4.49"}
+              ]
+            }]
+          },
+          "summary_contains": ["Host: 10.0.0.5 (target.local)", "OS: Linux 5.x", "22/tcp: ssh - OpenSSH 8.9 (Ubuntu Linux)"],
+          "db_actions": [
+            {"type": "target", "data": {"ip_address": "10.0.0.5", "hostname": "target.local", "os_type": "Linux 5.x"}},
+            {"type": "service", "ip_address": "10.0.0.5", "data": {"port": 22, "protocol": "tcp", "service_name": "ssh", "banner": "OpenSSH 8.9 (Ubuntu Linux)"}},
+            {"type": "service", "ip_address": "10.0.0.5", "data": {"port": 80, "protocol": "tcp", "service_name": "http", "banner": "Apache httpd 2.4.49"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "nmap/malformed.xml",
+          "kind": "malformed",
+          "expected": {"hosts": [], "error": "<nonempty-str>"},
+          "summary_contains": ["No hosts found."],
+          "db_actions": []
+        }
+      ]
+    },
+    "nuclei": {
+      "parse": "parse_nuclei_jsonl",
+      "summary": "generate_summary",
+      "db": null,
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "nuclei/minimal.jsonl",
+          "kind": "valid",
+          "expected": {"findings": [{"template": "test-template", "name": "Test Finding", "severity": "low", "matched": "http://target/", "type": ""}], "total": 1},
+          "summary_contains": ["nuclei: 1 findings", "[LOW] (1)", "Test Finding @ http://target/"]
+        },
+        {
+          "name": "rich",
+          "fixture": "nuclei/rich.jsonl",
+          "kind": "valid",
+          "expected": {
+            "findings": [
+              {"template": "cve-2021-1234", "name": "RCE", "severity": "critical", "matched": "http://target/a", "type": "http"},
+              {"template": "exposed-admin", "name": "Admin Panel", "severity": "high", "matched": "http://target/admin", "type": ""},
+              {"template": "info-tag", "name": "Server Header", "severity": "info", "matched": "http://target/", "type": ""}
+            ],
+            "total": 3
+          },
+          "summary_contains": ["nuclei: 3 findings", "[CRITICAL] (1)", "[HIGH] (1)", "[INFO] (1)"]
+        },
+        {
+          "name": "malformed",
+          "fixture": "nuclei/malformed.txt",
+          "kind": "malformed",
+          "expected": {"findings": [], "total": 0},
+          "summary_contains": ["nuclei: no findings."]
+        }
+      ]
+    },
+    "sploit": {
+      "parse": "parse_searchsploit_json",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "sploit/minimal.json",
+          "kind": "valid",
+          "expected": {"exploits": [{"title": "Test Exploit", "cve": "CVE-2021-0001", "path": "exploits/test.py", "date": "2021-01-01", "type": "webapps", "port": "80"}]},
+          "summary_contains": ["SearchSploit Results (1 found)", "Test Exploit (CVE-2021-0001)"],
+          "db_actions": [{"type": "exploit", "target_id": 42, "data": {"cve_id": "CVE-2021-0001", "exploit_path": "exploits/test.py"}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "sploit/rich.json",
+          "kind": "valid",
+          "expected": {
+            "exploits": [
+              {"title": "Apache RCE", "cve": "CVE-2021-40438", "path": "exploits/apache/1.py", "date": "2021-09-01", "type": "webapps", "port": "80"},
+              {"title": "OpenSSH Exploit", "cve": "", "path": "exploits/openssh/2.py", "date": "2020-01-01", "type": "remote", "port": "22"}
+            ]
+          },
+          "summary_contains": ["SearchSploit Results (2 found)", "Apache RCE (CVE-2021-40438)"],
+          "db_actions": [
+            {"type": "exploit", "target_id": 42, "data": {"cve_id": "CVE-2021-40438", "exploit_path": "exploits/apache/1.py"}},
+            {"type": "exploit", "target_id": 42, "data": {"cve_id": "", "exploit_path": "exploits/openssh/2.py"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "sploit/malformed.txt",
+          "kind": "malformed",
+          "expected": {"exploits": [], "raw_output": "not json\n"},
+          "summary_contains": ["No exploits found."],
+          "db_actions": []
+        }
+      ]
+    },
+    "sqlmap": {
+      "parse": "parse_sqlmap_output",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "sqlmap/minimal.txt",
+          "kind": "valid",
+          "expected": {
+            "databases": [], "tables": [], "columns": [], "users": [], "password_hashes": [],
+            "vulnerable": false, "injection_type": null, "backend_dbms": "MySQL 8.0"
+          },
+          "summary_contains": ["SQLMap Results:", "Backend DBMS: MySQL 8.0", "Vulnerable: No"],
+          "db_actions": []
+        },
+        {
+          "name": "rich",
+          "fixture": "sqlmap/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "databases": ["information_schema", "testdb"], "tables": [], "columns": [],
+            "users": [{"database": "testdb"}],
+            "password_hashes": [
+              {"username": "admin", "password_hash": "5d41402abc4b2a76b9719d911017c592"},
+              {"username": "root", "password_hash": "$2y$10$abcdefghijklmnopqrstuv"}
+            ],
+            "vulnerable": true, "injection_type": "boolean-based blind", "backend_dbms": "MySQL 8.0"
+          },
+          "summary_contains": ["Backend DBMS: MySQL 8.0", "Vulnerable: Yes", "Databases Found (2)", "Credentials Found (2)"],
+          "db_actions": [
+            {"type": "database", "target_id": 42, "data": {"name": "information_schema"}},
+            {"type": "database", "target_id": 42, "data": {"name": "testdb"}},
+            {"type": "credential", "target_id": 42, "data": {"username": "admin", "password_hash": "5d41402abc4b2a76b9719d911017c592"}},
+            {"type": "credential", "target_id": 42, "data": {"username": "root", "password_hash": "$2y$10$abcdefghijklmnopqrstuv"}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "sqlmap/malformed.txt",
+          "kind": "malformed",
+          "expected": {
+            "databases": [], "tables": [], "columns": [], "users": [], "password_hashes": [],
+            "vulnerable": false, "injection_type": null, "backend_dbms": null
+          },
+          "summary_contains": ["SQLMap Results:", "Vulnerable: No"],
+          "db_actions": []
+        }
+      ]
+    },
+    "volatility": {
+      "parse": "parse_volatility_output",
+      "summary": "generate_summary",
+      "db": "format_for_database",
+      "kwargs": {"plugin": "pslist"},
+      "cases": [
+        {
+          "name": "minimal",
+          "fixture": "volatility/minimal.txt",
+          "kind": "valid",
+          "expected": {
+            "plugin": "pslist", "processes": [{"pid": 4, "ppid": 0, "name": "System"}],
+            "network_connections": [], "files": [], "dlls": [], "users": [], "malware_indicators": []
+          },
+          "summary_contains": ["Volatility pslist Results:", "Processes Found: 1", "PID 4: System"],
+          "db_actions": [{"type": "process", "target_id": 42, "data": {"pid": 4, "name": "System", "ppid": 0}}]
+        },
+        {
+          "name": "rich",
+          "fixture": "volatility/rich.txt",
+          "kind": "valid",
+          "expected": {
+            "plugin": "pslist",
+            "processes": [
+              {"pid": 4, "ppid": 0, "name": "System"},
+              {"pid": 260, "ppid": 4, "name": "smss.exe"},
+              {"pid": 824, "ppid": 260, "name": "explorer.exe"}
+            ],
+            "network_connections": [], "files": [], "dlls": [], "users": [], "malware_indicators": []
+          },
+          "summary_contains": ["Processes Found: 3", "PID 824: explorer.exe"],
+          "db_actions": [
+            {"type": "process", "target_id": 42, "data": {"pid": 4, "name": "System", "ppid": 0}},
+            {"type": "process", "target_id": 42, "data": {"pid": 260, "name": "smss.exe", "ppid": 4}},
+            {"type": "process", "target_id": 42, "data": {"pid": 824, "name": "explorer.exe", "ppid": 260}}
+          ]
+        },
+        {
+          "name": "malformed",
+          "fixture": "volatility/malformed.txt",
+          "kind": "malformed",
+          "expected": {
+            "plugin": "pslist", "processes": [], "network_connections": [], "files": [],
+            "dlls": [], "users": [], "malware_indicators": []
+          },
+          "summary_contains": ["Volatility pslist Results:"],
+          "db_actions": []
+        }
+      ]
+    }
+  }
+}

@@ -59,7 +59,7 @@ def parse_sqlmap_output(output: str) -> dict[str, Any]:
             break
     
     # Extract injection type
-    injection_pattern = r'(Type: .+)'
+    injection_pattern = r'Type: (.+)'
     injection_match = re.search(injection_pattern, output)
     if injection_match:
         result["injection_type"] = injection_match.group(1).strip()

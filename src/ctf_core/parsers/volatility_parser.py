@@ -38,7 +38,7 @@ def parse_volatility_output(output: str, plugin: str = "unknown") -> dict[str, A
         # Parse process list (pslist/pstree)
         if plugin in ['pslist', 'pstree']:
             # Volatility2 format: PID (PPID) Name
-            proc_pattern = r'(\d+)\s+\((\d+)\)\s+(.+?)(?:\s+(\d{4}-\d{2}-\d{2}))?'
+            proc_pattern = r'(\d+)\s+\((\d+)\)\s+(.+?)(?:\s+(\d{4}-\d{2}-\d{2}))?$'
             proc_match = re.match(proc_pattern, line)
             if proc_match:
                 result["processes"].append({

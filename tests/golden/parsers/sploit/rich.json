@@ -1,0 +1,4 @@
+[
+  {"title": "Apache RCE", "CVE": "CVE-2021-40438", "file": "exploits/apache/1.py", "date": "2021-09-01", "type": "webapps", "port": "80"},
+  {"title": "OpenSSH Exploit", "path": "exploits/openssh/2.py", "date": "2020-01-01", "type": "remote", "port": "22"}
+]

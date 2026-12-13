@@ -1,0 +1,1 @@
+Visit https://example.com/path for details. Contact admin@example.com. Flag: flag{test_flag}. Hash: d41d8cd98f00b204e9800998ecf8427e. Service on port 8080. Host 192.168.1.10.

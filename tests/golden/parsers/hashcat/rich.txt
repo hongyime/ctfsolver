@@ -1,0 +1,7 @@
+Hashmode: 0 - MD5
+Recovered........: 2 / 5
+Progress.........: 5000/10000
+Speed.#1........: 1234.5 kH/s
+Status...........: Running
+5d41402abc4b2a76b9719d911017c592:hello
+$2y$10$abcdefghijklmnopqrstuv:world

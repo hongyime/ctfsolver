@@ -1,0 +1,1 @@
+{"strings": {"decoded_strings": [{"string": "decoded-one"}, {"value": "decoded-two"}], "stack_strings": ["stack-one"], "tight_strings": ["tight-one"], "static_strings": ["plain-one", "plain-two"]}}

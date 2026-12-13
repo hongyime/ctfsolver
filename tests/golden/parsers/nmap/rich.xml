@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<nmaprun>
+  <host>
+    <address addr="10.0.0.5" addrtype="ipv4"/>
+    <hostnames><hostname name="target.local"/></hostnames>
+    <os><osmatch name="Linux 5.x"/></os>
+    <ports>
+      <port portid="22" protocol="tcp"><state state="open"/><service name="ssh" product="OpenSSH" version="8.9" extrainfo="Ubuntu Linux"/></port>
+      <port portid="80" protocol="tcp"><state state="open"/><service name="http" product="Apache httpd" version="2.4.49"/></port>
+      <port portid="443" protocol="tcp"><state state="closed"/><service name="https"/></port>
+    </ports>
+  </host>
+</nmaprun>

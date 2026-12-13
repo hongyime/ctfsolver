@@ -1,0 +1,7 @@
+Starting Host: 10.0.0.5
+Port: 80
+Server: Apache/2.4.49
++ Target IP: 10.0.0.5
++ /admin: Admin panel exposed
++ /backup.sql: Backup file accessible
+ERROR: unable to connect to 10.0.0.6

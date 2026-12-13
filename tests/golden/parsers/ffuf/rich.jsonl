@@ -1,0 +1,2 @@
+{"input": {"FUZZ": "YWRtaW4="}, "url": "http://target/admin", "status": 200, "length": 100, "words": 10, "redirectlocation": "http://target/admin/"}
+{"input": {"FUZZ": "dGVzdA=="}, "url": "http://target/test", "status": 404, "length": 0, "words": 0}

@@ -1,0 +1,4 @@
+{"template-id": "cve-2021-1234", "info": {"name": "RCE", "severity": "critical"}, "matched-at": "http://target/a", "type": "http"}
+{"templateID": "exposed-admin", "info": {"name": "Admin Panel", "severity": "HIGH"}, "host": "http://target/admin"}
+this is not json
+{"template-id": "info-tag", "info": {"name": "Server Header", "severity": "info"}, "matched-at": "http://target/"}

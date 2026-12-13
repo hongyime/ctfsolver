@@ -1,0 +1,4 @@
+{"url": "http://target/admin", "status": 200, "wordlist": "common.txt", "redirect": ""}
+{"url": "http://target/backup", "status": 301, "redirect": "http://target/backup/"}
+not-json
+{"url": "http://target/secret", "status": 403}

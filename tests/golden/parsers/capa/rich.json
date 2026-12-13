@@ -1,0 +1,21 @@
+{
+  "meta": {"timestamp": "2026-01-01T00:00:00Z", "version": "7.0.0"},
+  "rules": {
+    "detect-string": {
+      "meta": {
+        "name": "Detect suspicious string",
+        "namespace": "communication",
+        "attack": [{"tactic": "Command and Control", "technique": "T1071"}],
+        "mbc": [{"objective": "C0010", "behavior": "B0001"}]
+      }
+    },
+    "inject-process": {
+      "meta": {
+        "name": "Inject into process",
+        "namespace": "defense-evasion",
+        "attack": ["T1055"],
+        "mbc": []
+      }
+    }
+  }
+}

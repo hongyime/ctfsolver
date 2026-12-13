@@ -1,0 +1,1 @@
+{"RESULTS": {"exploit1": {"title": "Test Exploit", "CVE": "CVE-2021-0001", "file": "exploits/test.py", "date": "2021-01-01", "type": "webapps", "port": "80"}}}
